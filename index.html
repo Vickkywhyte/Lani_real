@@ -1590,19 +1590,23 @@ async function handleBooking(e) {
   btn.disabled = true;
 
   const customerName = form.first_name.value + ' ' + form.last_name.value;
+  // Generated client-side, not read back after insert: the anon key has no
+  // SELECT access on bookings (by design — see migration 20261023084844),
+  // so .insert().select() would fail. We already have the id we need.
+  const bookingId = crypto.randomUUID();
 
   try {
-    const { data, error } = await sb
+    const { error } = await sb
       .from('bookings')
       .insert([{
+        id: bookingId,
         customer_name: customerName,
         customer_email: form.email.value,
         customer_phone: form.phone.value,
         service: selectedServices,
         date: form.preferred_date.value,
         time_slot: selectedSlot
-      }])
-      .select();
+      }]);
 
     if (error) {
       if (error.code === '23505') {
@@ -1626,7 +1630,7 @@ async function handleBooking(e) {
         'Authorization': 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJveGJoem1kYXdpYXhpeGV1aG9iIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODgwMTM3MzMsImV4cCI6MjEwMzU4OTczM30.1TpoiTF51x1awmq_sgHPF-UfdVmfE_LOdWBzhyJgurM'
       },
       body: JSON.stringify({
-        booking_id: data[0].id,
+        booking_id: bookingId,
         customer_name: customerName,
         customer_email: form.email.value,
         customer_phone: form.phone.value,
