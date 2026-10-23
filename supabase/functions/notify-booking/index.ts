@@ -149,8 +149,11 @@ function buildConfirmationEmailHtml(booking: BookingPayload): string {
                     <h2 style="font-family: Georgia, 'Times New Roman', serif; font-size: 18px; color:${GOLD}; margin: 0 0 10px;">
                       Secure Your Appointment
                     </h2>
-                    <p style="font-size: 14px; line-height: 1.6; color:#2C2C2C; margin: 0 0 16px;">
+                    <p style="font-size: 14px; line-height: 1.6; color:#2C2C2C; margin: 0 0 6px;">
                       A $40 deposit is required to confirm your booking.
+                    </p>
+                    <p style="font-size: 13px; line-height: 1.5; color:${GOLD}; margin: 0 0 16px;">
+                      Remaining balance is due on the day of service (+ 13% HST).
                     </p>
 
                     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#ffffff; border-radius: 6px; margin-bottom: 10px;">
@@ -200,14 +203,23 @@ function buildConfirmationEmailHtml(booking: BookingPayload): string {
             </td>
           </tr>
 
-          <!-- Policy reminders -->
+          <!-- Booking Policy -->
           <tr>
             <td style="padding: 24px 32px 8px;">
-              <p style="font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color:#888; margin: 0 0 10px;">Good to Know</p>
-              <p style="font-size: 13.5px; line-height: 1.7; color:#555; margin: 0;">
-                ✦ 24-hour cancellation notice required for deposit refund<br/>
-                ✦ Late arrivals may result in shortened service time
-              </p>
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:${LIGHT}; border-radius: 8px; border-left: 3px solid ${GOLD};">
+                <tr>
+                  <td style="padding: 18px 20px;">
+                    <p style="font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color:${GOLD}; margin: 0 0 10px; font-weight: 600;">Booking Policy</p>
+                    <p style="font-size: 13px; line-height: 1.8; color:#555; margin: 0;">
+                      ✦ $40 non-refundable deposit — balance + 13% HST due day of service<br/>
+                      ✦ Cancel 48+ hrs ahead: one-time deposit transfer within 30 days<br/>
+                      ✦ Late cancel (under 48 hrs): deposit forfeited<br/>
+                      ✦ One reschedule with 48+ hrs notice; late changes need a new deposit<br/>
+                      ✦ Salon cancellation: full refund or transfer — your choice
+                    </p>
+                  </td>
+                </tr>
+              </table>
             </td>
           </tr>
 
