@@ -259,6 +259,71 @@
     .btn-dark { background: var(--dark); color: #fff; border-color: var(--dark); display: block; text-align: center; }
     .btn-dark:hover { background: #1e1e1e; box-shadow: 0 4px 16px rgba(0,0,0,.3); }
 
+    /* ── HOLIDAY BANNER ── */
+    .holiday-banner {
+      background: linear-gradient(135deg, rgba(15,15,15,.97) 0%, rgba(30,25,15,.97) 100%);
+      border-top: 2px solid var(--gold);
+      border-bottom: 2px solid var(--gold);
+      text-align: center;
+      padding: 2rem 5%;
+      position: relative;
+      overflow: hidden;
+    }
+    .holiday-banner::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse at center, rgba(184,146,74,.08) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .holiday-banner h3 {
+      font-family: var(--serif);
+      font-size: clamp(1.3rem, 2.5vw, 1.7rem);
+      color: var(--gold-l);
+      letter-spacing: .06em;
+      margin-bottom: .8rem;
+    }
+    .holiday-banner p {
+      color: var(--light);
+      font-size: .95rem;
+      line-height: 1.8;
+      max-width: 520px;
+      margin: 0 auto;
+    }
+    .holiday-banner ul {
+      list-style: none;
+      display: inline-flex;
+      flex-direction: column;
+      gap: .3rem;
+      margin: .6rem auto;
+      text-align: left;
+    }
+    .holiday-banner li {
+      color: var(--light);
+      font-size: .93rem;
+      padding-left: 1.2rem;
+      position: relative;
+    }
+    .holiday-banner li::before {
+      content: '•';
+      position: absolute;
+      left: 0;
+      color: var(--gold);
+      font-weight: 700;
+    }
+    .holiday-banner .reopen {
+      color: var(--gold);
+      font-weight: 700;
+      font-size: .97rem;
+      margin-top: .6rem;
+      display: block;
+    }
+    .holiday-banner .wishes {
+      color: rgba(247,243,238,.6);
+      font-size: .88rem;
+      font-style: italic;
+      margin-top: .4rem;
+    }
+
     /* ── SECTION UTILITIES ── */
     section { padding: 6rem 5%; }
     .section-header { text-align: center; margin-bottom: 4rem; }
@@ -852,6 +917,19 @@
 
 </section>
 
+<!-- ── HOLIDAY HOURS BANNER ── -->
+<div class="holiday-banner">
+  <h3>🎄 Holiday Hours 🎄</h3>
+  <p>We will be closed on the following dates:</p>
+  <ul>
+    <li>December 24–26, 2024</li>
+    <li>December 31, 2024</li>
+    <li>January 1–4, 2025</li>
+  </ul>
+  <span class="reopen">We reopen on January 5, 2025.</span>
+  <p class="wishes">Wishing you a wonderful holiday season!</p>
+</div>
+
 <!-- ── SERVICES ── -->
 <section id="services">
   <div class="section-header">
@@ -1399,6 +1477,12 @@ function getAvailableSlotCount(bookedTimeSlots) {
   return available;
 }
 
+// Holiday closures — Dec 24–26, Dec 31 2024, Jan 1–4 2025
+const HOLIDAY_CLOSED_DATES = new Set([
+  '2024-12-24', '2024-12-25', '2024-12-26', '2024-12-31',
+  '2025-01-01', '2025-01-02', '2025-01-03', '2025-01-04'
+]);
+
 let selectedSlot = null;
 let bookedSlots = [];
 let fullyBookedDates = new Set();
@@ -1528,6 +1612,12 @@ dateInput.addEventListener('change', async function() {
   const dayOfWeek = new Date(date + 'T12:00:00').getDay();
   if (dayOfWeek === 0) {
     showDateWarning('Closed on Sundays — please pick another day.');
+    return;
+  }
+
+  // Holiday closures
+  if (HOLIDAY_CLOSED_DATES.has(date)) {
+    showDateWarning("We\u2019re closed on this date for the holidays. Please choose another date. We reopen January 5, 2025.");
     return;
   }
 
