@@ -922,11 +922,11 @@
   <h3>🎄 Holiday Hours 🎄</h3>
   <p>We will be closed on the following dates:</p>
   <ul>
-    <li>December 24–26, 2024</li>
-    <li>December 31, 2024</li>
-    <li>January 1–4, 2025</li>
+    <li>December 24–26, 2026</li>
+    <li>December 31, 2026</li>
+    <li>January 1–4, 2027</li>
   </ul>
-  <span class="reopen">We reopen on January 5, 2025.</span>
+  <span class="reopen">We reopen on January 5, 2027.</span>
   <p class="wishes">Wishing you a wonderful holiday season!</p>
 </div>
 
@@ -1455,10 +1455,10 @@ function getAvailableSlotCount(bookedTimeSlots) {
   return TIME_SLOTS.filter(s => !bookedTimeSlots.includes(s)).length;
 }
 
-// Holiday closures — Dec 24–26, Dec 31 2024, Jan 1–4 2025
+// Holiday closures — Dec 24–26, Dec 31 2026, Jan 1–4 2027
 const HOLIDAY_CLOSED_DATES = new Set([
-  '2024-12-24', '2024-12-25', '2024-12-26', '2024-12-31',
-  '2025-01-01', '2025-01-02', '2025-01-03', '2025-01-04'
+  '2026-12-24', '2026-12-25', '2026-12-26', '2026-12-31',
+  '2027-01-01', '2027-01-02', '2027-01-03', '2027-01-04'
 ]);
 
 let selectedSlot = null;
@@ -1595,7 +1595,7 @@ dateInput.addEventListener('change', async function() {
 
   // Holiday closures
   if (HOLIDAY_CLOSED_DATES.has(date)) {
-    showDateWarning("We\u2019re closed on this date for the holidays. Please choose another date. We reopen January 5, 2025.");
+    showDateWarning("We\u2019re closed on this date for the holidays. Please choose another date. We reopen January 5, 2027.");
     return;
   }
 
