@@ -663,7 +663,7 @@
 
     /* ── TIME SLOTS ── */
     .time-slots-label { font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; color: rgba(255,255,255,.5); margin-bottom: .5rem; }
-    .time-slots-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: .6rem; margin-bottom: 1rem; }
+    .time-slots-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: .6rem; margin-bottom: 1rem; }
     .time-slot-btn {
       background: rgba(255,255,255,.04); border: 1px solid rgba(184,146,74,.35);
       border-radius: 2px; padding: .65rem .5rem; color: #fff;
@@ -822,7 +822,7 @@
       .about-inner { grid-template-columns: 1fr; gap: 3rem; }
       .about-img-wrap { max-width: 380px; margin: 0 auto; overflow: visible; }
       .booking-inner { grid-template-columns: 1fr; gap: 3rem; }
-      .time-slots-grid { grid-template-columns: repeat(3, 1fr); }
+      .time-slots-grid { grid-template-columns: repeat(2, 1fr); }
       .gallery-grid { grid-template-columns: repeat(2, 1fr); grid-template-rows: repeat(3, 220px); }
       .gallery-item:nth-child(1) { grid-column: 1 / -1; grid-row: 1; }
       .gallery-item:nth-child(4) { grid-column: 1 / -1; }
@@ -1356,7 +1356,7 @@
 
         <!-- Time Slots -->
         <div class="form-group" id="timeSlotsWrap" style="display:none;">
-          <label class="time-slots-label">Select a Time</label>
+          <label class="time-slots-label">Select a Time Slot</label>
           <div class="time-slots-grid" id="timeSlotsGrid"></div>
           <p class="slots-hint">Greyed-out slots are already booked</p>
         </div>
@@ -1449,32 +1449,10 @@ const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZ
 // kills this entire script block, which is why the dropdown/date/slots all broke.
 const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
-const TIME_SLOTS = [
-  '9:00 AM', '9:30 AM', '10:00 AM', '10:30 AM',
-  '11:00 AM', '11:30 AM', '12:00 PM', '12:30 PM',
-  '1:00 PM', '1:30 PM', '2:00 PM', '2:30 PM',
-  '3:00 PM', '3:30 PM', '4:00 PM', '4:30 PM'
-];
-const TOTAL_SLOTS = TIME_SLOTS.length; // 16
+const TIME_SLOTS = ['9:00 AM', '12:00 PM', '3:00 PM', '6:00 PM'];
 
-// Appointments run ~3 hours (6 half-hour slots). A candidate slot at index `c`
-// overlaps a booking at index `b` whenever their 3-hour windows intersect,
-// i.e. |b - c| <= 5 — this single check covers direct bookings and both the
-// forward (new appointment would run into a later booking) and backward
-// (existing appointment would still be running when the new one starts) cases.
-const BUFFER_SLOTS = 5;
-
-// Shared by renderTimeSlots() and the fully-booked checks below, so "fully
-// booked" always means "no slot survives the 3-hour buffer", not just
-// "16 literal rows" — a handful of well-spaced bookings can block every slot.
 function getAvailableSlotCount(bookedTimeSlots) {
-  const bookedIndexes = bookedTimeSlots.map(s => TIME_SLOTS.indexOf(s)).filter(i => i !== -1);
-  let available = 0;
-  TIME_SLOTS.forEach((slot, index) => {
-    const blocked = bookedIndexes.some(b => Math.abs(b - index) <= BUFFER_SLOTS);
-    if (!blocked) available++;
-  });
-  return available;
+  return TIME_SLOTS.filter(s => !bookedTimeSlots.includes(s)).length;
 }
 
 // Holiday closures — Dec 24–26, Dec 31 2024, Jan 1–4 2025
@@ -1647,7 +1625,7 @@ dateInput.addEventListener('change', async function() {
     bookedSlots = [];
   }
 
-  // No slot survives the 3-hour buffer — hide the grid, show the fully-booked warning
+  // All 4 slots booked — show the fully-booked warning
   if (getAvailableSlotCount(bookedSlots) === 0) {
     fullyBookedDates.add(date);
     showDateWarning('This date is fully booked. Please choose a different day.');
@@ -1661,23 +1639,16 @@ function renderTimeSlots() {
   const grid = document.getElementById('timeSlotsGrid');
   grid.innerHTML = '';
 
-  const bookedIndexes = bookedSlots
-    .map(slot => TIME_SLOTS.indexOf(slot))
-    .filter(i => i !== -1);
-
-  TIME_SLOTS.forEach((slot, index) => {
+  TIME_SLOTS.forEach(slot => {
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'time-slot-btn';
     btn.textContent = slot;
 
-    const directlyBooked = bookedSlots.includes(slot);
-    const blockedByBuffer = bookedIndexes.some(b => Math.abs(b - index) <= BUFFER_SLOTS);
-
-    if (directlyBooked || blockedByBuffer) {
+    if (bookedSlots.includes(slot)) {
       btn.classList.add('booked');
       btn.disabled = true;
-      btn.title = directlyBooked ? 'Booked' : 'Unavailable';
+      btn.title = 'Booked';
     } else {
       btn.addEventListener('click', () => selectSlot(slot, btn));
     }
