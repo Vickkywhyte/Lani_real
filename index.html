@@ -663,7 +663,7 @@
 
     /* ── TIME SLOTS ── */
     .time-slots-label { font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; color: rgba(255,255,255,.5); margin-bottom: .5rem; }
-    .time-slots-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: .6rem; margin-bottom: 1rem; }
+    .time-slots-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: .6rem; margin-bottom: 1rem; }
     .time-slot-btn {
       background: rgba(255,255,255,.04); border: 1px solid rgba(184,146,74,.35);
       border-radius: 2px; padding: .65rem .5rem; color: #fff;
@@ -1449,7 +1449,7 @@ const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZ
 // kills this entire script block, which is why the dropdown/date/slots all broke.
 const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
-const TIME_SLOTS = ['9:00 AM', '12:00 PM', '3:00 PM', '6:00 PM'];
+const TIME_SLOTS = ['9:00 AM', '12:00 PM', '3:00 PM'];
 
 function getAvailableSlotCount(bookedTimeSlots) {
   return TIME_SLOTS.filter(s => !bookedTimeSlots.includes(s)).length;
