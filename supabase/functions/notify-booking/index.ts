@@ -1,11 +1,10 @@
 // ─────────────────────────────────────────────────────────────────────────
 // notify-booking — Supabase Edge Function
 //
-// Called after a new row lands in `bookings`. It does three things:
-//   1. Notifies the salon owner via Formspree.
-//   2. Emails the owner a branded "New Booking Request" with Accept/Decline
-//      buttons via Resend (Formspree doesn't render HTML buttons well).
-//   3. Emails the customer a "Booking Request Received" acknowledgement
+// Called after a new row lands in `bookings`. It does two things:
+//   1. Emails the owner a branded "New Booking Request" with Accept/Decline
+//      buttons via Resend.
+//   2. Emails the customer a "Booking Request Received" acknowledgement
 //      (no deposit link — that comes after Lani accepts).
 //
 // ── SECRETS REQUIRED ──
@@ -13,7 +12,6 @@
 //   BOOKING_ACTION_SECRET  — HMAC key for accept/decline token
 // ─────────────────────────────────────────────────────────────────────────
 
-const FORMSPREE_ENDPOINT = 'https://formspree.io/f/xzdqznbw';
 const RESEND_API_KEY = Deno.env.get('RESEND_API_KEY');
 const BOOKING_ACTION_SECRET = Deno.env.get('BOOKING_ACTION_SECRET') ?? '';
 
@@ -36,6 +34,7 @@ interface BookingPayload {
   service: string;
   date: string;
   time_slot: string;
+  notes?: string;
 }
 
 // ── Helpers ──────────────────────────────────────────────────────────────
@@ -65,27 +64,7 @@ function getFirstName(name: string): string {
   return (name || '').trim().split(' ')[0] || 'there';
 }
 
-// ── 1. Formspree owner notification (plain JSON — unchanged) ────────────
-
-async function notifyOwnerViaFormspree(booking: BookingPayload, acceptUrl: string, declineUrl: string): Promise<void> {
-  await fetch(FORMSPREE_ENDPOINT, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-    body: JSON.stringify({
-      _subject: `New Booking Request — ${booking.customer_name} — ${booking.service}`,
-      customer_name: booking.customer_name,
-      customer_email: booking.customer_email,
-      customer_phone: booking.customer_phone,
-      service: booking.service,
-      date: booking.date,
-      time_slot: booking.time_slot,
-      accept_link: acceptUrl,
-      decline_link: declineUrl,
-    }),
-  });
-}
-
-// ── 2. Branded owner email with Accept/Decline buttons via Resend ───────
+// ── 1. Branded owner email with Accept/Decline buttons via Resend ──────
 
 function buildOwnerEmailHtml(booking: BookingPayload, acceptUrl: string, declineUrl: string): string {
   const name = escapeHtml(booking.customer_name);
@@ -94,6 +73,11 @@ function buildOwnerEmailHtml(booking: BookingPayload, acceptUrl: string, decline
   const service = escapeHtml(booking.service);
   const dateFormatted = formatDate(booking.date);
   const time = escapeHtml(booking.time_slot);
+  const notes = booking.notes ? escapeHtml(booking.notes) : '';
+
+  const notesRow = notes
+    ? `<tr><td style="padding:12px 20px;"><span style="font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#888;">Notes</span><br/><span style="font-size:14px;color:#555;line-height:1.5;">${notes}</span></td></tr>`
+    : '';
 
   return `<!DOCTYPE html><html><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/></head>
 <body style="margin:0;padding:0;background:${LIGHT};font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;">
@@ -113,13 +97,16 @@ function buildOwnerEmailHtml(booking: BookingPayload, acceptUrl: string, decline
     <tr><td style="padding:12px 20px;border-bottom:1px solid rgba(0,0,0,.06);"><span style="font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#888;">Phone</span><br/><span style="font-size:14px;color:#555;">${phone}</span></td></tr>
     <tr><td style="padding:12px 20px;border-bottom:1px solid rgba(0,0,0,.06);"><span style="font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#888;">Service(s)</span><br/><span style="font-size:15px;color:${DARK};font-weight:600;">${service}</span></td></tr>
     <tr><td style="padding:12px 20px;border-bottom:1px solid rgba(0,0,0,.06);"><span style="font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#888;">Date</span><br/><span style="font-size:15px;color:${DARK};font-weight:600;">${dateFormatted}</span></td></tr>
-    <tr><td style="padding:12px 20px;"><span style="font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#888;">Time</span><br/><span style="font-size:15px;color:${DARK};font-weight:600;">${time}</span></td></tr>
+    <tr><td style="padding:12px 20px;${notes ? 'border-bottom:1px solid rgba(0,0,0,.06);' : ''}"><span style="font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#888;">Time</span><br/><span style="font-size:15px;color:${DARK};font-weight:600;">${time}</span></td></tr>
+    ${notesRow}
   </table>
 </td></tr>
 
 <tr><td style="padding:28px 32px;text-align:center;">
-  <a href="${acceptUrl}" style="display:inline-block;background:#2d8a4e;color:#ffffff;text-decoration:none;padding:14px 32px;border-radius:6px;font-family:Georgia,'Times New Roman',serif;font-size:15px;font-weight:600;margin-right:12px;">✓ Accept Booking</a>
-  <a href="${declineUrl}" style="display:inline-block;background:#c0392b;color:#ffffff;text-decoration:none;padding:14px 32px;border-radius:6px;font-family:Georgia,'Times New Roman',serif;font-size:15px;font-weight:600;">✕ Decline</a>
+  <!--[if mso]><v:roundrect xmlns:v="urn:schemas-microsoft-com:vml" href="${acceptUrl}" style="height:48px;v-text-anchor:middle;width:100%;" arcsize="12%" fillcolor="#2d8a4e"><center style="color:#ffffff;font-family:Georgia,serif;font-size:16px;font-weight:bold;">✓ Accept Booking</center></v:roundrect><![endif]-->
+  <!--[if !mso]><!--><a href="${acceptUrl}" style="display:block;background:#2d8a4e;color:#ffffff;text-decoration:none;padding:16px 32px;border-radius:6px;font-family:Georgia,'Times New Roman',serif;font-size:16px;font-weight:600;text-align:center;min-height:48px;line-height:48px;margin-bottom:12px;">✓ Accept Booking</a><!--<![endif]-->
+  <!--[if mso]><v:roundrect xmlns:v="urn:schemas-microsoft-com:vml" href="${declineUrl}" style="height:48px;v-text-anchor:middle;width:100%;" arcsize="12%" fillcolor="#c0392b"><center style="color:#ffffff;font-family:Georgia,serif;font-size:16px;font-weight:bold;">✕ Decline Booking</center></v:roundrect><![endif]-->
+  <!--[if !mso]><!--><a href="${declineUrl}" style="display:block;background:#c0392b;color:#ffffff;text-decoration:none;padding:16px 32px;border-radius:6px;font-family:Georgia,'Times New Roman',serif;font-size:16px;font-weight:600;text-align:center;min-height:48px;line-height:48px;">✕ Decline Booking</a><!--<![endif]-->
 </td></tr>
 
 <tr><td style="background:${DARK};padding:20px 32px;text-align:center;">
@@ -152,7 +139,7 @@ async function sendOwnerEmail(booking: BookingPayload, acceptUrl: string, declin
   }
 }
 
-// ── 3. Customer "Request Received" acknowledgement (no deposit link) ────
+// ── 2. Customer "Request Received" acknowledgement (no deposit link) ────
 
 function buildRequestReceivedEmailHtml(booking: BookingPayload): string {
   const firstName = escapeHtml(getFirstName(booking.customer_name));
@@ -250,17 +237,14 @@ Deno.serve(async (req: Request) => {
       declineUrl = `${FUNCTION_BASE}?id=${booking.booking_id}&action=decline&token=${token}`;
     }
 
-    // 1. Notify owner via Formspree (with accept/decline links as plain text)
-    await notifyOwnerViaFormspree(booking, acceptUrl, declineUrl);
-
-    // 2. Send branded owner email with Accept/Decline buttons via Resend
+    // 1. Send branded owner email with Accept/Decline buttons via Resend
     try {
       await sendOwnerEmail(booking, acceptUrl, declineUrl);
     } catch (err) {
       console.error('Failed to send owner email via Resend:', err);
     }
 
-    // 3. Send customer a "request received" acknowledgement (no deposit link)
+    // 2. Send customer a "request received" acknowledgement (no deposit link)
     try {
       await sendCustomerAcknowledgement(booking);
     } catch (err) {
@@ -279,8 +263,3 @@ Deno.serve(async (req: Request) => {
     });
   }
 });
-
-// ─────────────────────────────────────────────────────────────────────────
-// Deploy:
-//   supabase functions deploy notify-booking --project-ref roxbhzmdawiaxixeuhob
-// ─────────────────────────────────────────────────────────────────────────

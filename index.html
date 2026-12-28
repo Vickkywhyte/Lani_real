@@ -1709,7 +1709,8 @@ async function handleBooking(e) {
         customer_phone: form.phone.value,
         service: selectedServices,
         date: form.preferred_date.value,
-        time_slot: selectedSlot
+        time_slot: selectedSlot,
+        notes: form.notes.value || ''
       })
     });
 
