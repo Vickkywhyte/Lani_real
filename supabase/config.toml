@@ -12,3 +12,8 @@ verify_jwt = false
 # (auto-injected by Supabase) to authenticate its own DB access.
 [functions.send-reminders]
 verify_jwt = false
+
+# Lani clicks accept/decline links from her email — no JWT attached.
+# The function verifies an HMAC token in the query string instead.
+[functions.booking-action]
+verify_jwt = false

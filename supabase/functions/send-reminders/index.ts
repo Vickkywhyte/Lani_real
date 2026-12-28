@@ -178,6 +178,7 @@ Deno.serve(async (req: Request) => {
       .from('bookings')
       .select('id, customer_name, customer_phone, service, date, time_slot, reminders_sent')
       .eq('cancelled', false)
+      .eq('status', 'accepted')
       .gte('date', todayStr)
       .lte('date', futureStr);
 
