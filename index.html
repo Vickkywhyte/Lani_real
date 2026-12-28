@@ -1510,35 +1510,18 @@ document.addEventListener('click', function(e) {
 /* ── Fully-Booked Date Detection ── */
 async function fetchFullyBookedDates() {
   try {
-    // Fetch booking counts grouped by date for the next 90 days
     const todayStr = new Date().toISOString().split('T')[0];
     const futureDate = new Date();
     futureDate.setDate(futureDate.getDate() + 90);
     const futureStr = futureDate.toISOString().split('T')[0];
 
-    const { data, error } = await sb
-      .from('bookings')
-      .select('date, time_slot')
-      .eq('cancelled', false)
-      .gte('date', todayStr)
-      .lte('date', futureStr);
-
-    if (error) throw error;
-
-    // Count bookings per date
-    const dateCounts = {};
-    data.forEach(b => {
-      dateCounts[b.date] = (dateCounts[b.date] || new Set());
-      dateCounts[b.date].add(b.time_slot);
+    const { data, error } = await sb.rpc('get_fully_booked_dates', {
+      start_date: todayStr,
+      end_date: futureStr
     });
 
-    // Find dates where the 3-hour buffer leaves no slot bookable
-    fullyBookedDates = new Set();
-    for (const [date, slots] of Object.entries(dateCounts)) {
-      if (getAvailableSlotCount(Array.from(slots)) === 0) {
-        fullyBookedDates.add(date);
-      }
-    }
+    if (error) throw error;
+    fullyBookedDates = new Set(data || []);
   } catch (err) {
     console.error('Error fetching fully booked dates:', err);
   }
@@ -1597,20 +1580,15 @@ dateInput.addEventListener('change', async function() {
   document.getElementById('selectedTimeSlot').value = '';
 
   try {
-    const { data, error } = await sb
-      .from('bookings')
-      .select('time_slot')
-      .eq('date', date)
-      .eq('cancelled', false);
-
+    const { data, error } = await sb.rpc('get_booked_slots', { check_date: date });
     if (error) throw error;
-    bookedSlots = data.map(b => b.time_slot);
+    bookedSlots = data || [];
   } catch (err) {
-    console.error('Error fetching bookings:', err);
+    console.error('Error fetching booked slots:', err);
     bookedSlots = [];
   }
 
-  // All 4 slots booked — show the fully-booked warning
+  // All 3 slots booked — show the fully-booked warning
   if (getAvailableSlotCount(bookedSlots) === 0) {
     fullyBookedDates.add(date);
     showDateWarning('This date is fully booked. Please choose a different day.');
@@ -1675,9 +1653,19 @@ async function handleBooking(e) {
   btn.disabled = true;
 
   const customerName = form.first_name.value + ' ' + form.last_name.value;
-  // Generated client-side, not read back after insert: the anon key has no
-  // SELECT access on bookings (by design — see migration 20261023084844),
-  // so .insert().select() would fail. We already have the id we need.
+
+  // Pre-submit availability check
+  try {
+    const { data: taken } = await sb.rpc('get_booked_slots', { check_date: form.preferred_date.value });
+    if (taken && taken.includes(selectedSlot)) {
+      alert('Sorry, this time slot was just booked. Please select a different time.');
+      dateInput.dispatchEvent(new Event('change'));
+      btn.textContent = originalText;
+      btn.disabled = false;
+      return false;
+    }
+  } catch (_) { /* proceed — the insert's unique constraint is the final guard */ }
+
   const bookingId = crypto.randomUUID();
 
   try {
