@@ -17,3 +17,8 @@ verify_jwt = false
 # The function verifies an HMAC token in the query string instead.
 [functions.booking-action]
 verify_jwt = false
+
+# Called hourly at minute 30 by pg_cron via pg_net — no JWT attached.
+# Handles post-appointment follow-ups, rebooking nudges, holiday greetings.
+[functions.crm-outreach]
+verify_jwt = false
