@@ -339,6 +339,45 @@ async function handleHolidayGreetings(): Promise<number> {
   return sent;
 }
 
+// ── D) Birthday Greetings ───────────────────────────────────────────────
+
+async function handleBirthdayGreetings(): Promise<number> {
+  const now = new Date();
+  const month = now.getMonth() + 1; // 1-12
+  const day = now.getDate();
+  const year = now.getFullYear();
+  const subtype = `birthday_${year}`;
+  let sent = 0;
+
+  const { data: customers, error } = await sb
+    .from('customers')
+    .select('email, name, phone, birthday_month, birthday_day')
+    .eq('birthday_month', month)
+    .eq('birthday_day', day)
+    .not('phone', 'is', null);
+
+  if (error) { console.error('Birthday query error:', error); return 0; }
+  if (!customers || customers.length === 0) return 0;
+
+  console.log(`Birthday greetings: ${customers.length} customers have birthdays today`);
+
+  for (const c of customers) {
+    if (!c.phone) continue;
+
+    const firstName = getFirstName(c.name || '');
+    const msg = `Happy Birthday, ${firstName}! 🎂 Wishing you a wonderful day from all of us at Lani Stylez. As a birthday treat, enjoy 15% off your next appointment \u2014 just mention this text when you book! Visit lanistylez.com or call/text (416) 473-4578. \u2014 Lani Stylez`;
+
+    const logged = await logCrm(c.email, c.phone, 'birthday_greeting', subtype, null, 'sms');
+    if (!logged) continue;
+
+    const ok = await sendSms(c.phone, msg);
+    if (ok) sent++;
+    await sleep(500);
+  }
+
+  return sent;
+}
+
 // ── Main handler ────────────────────────────────────────────────────────
 
 Deno.serve(async (_req: Request) => {
@@ -348,6 +387,7 @@ Deno.serve(async (_req: Request) => {
     post_appointment: 0,
     rebooking_nudge: 0,
     holiday_greeting: 0,
+    birthday_greeting: 0,
   };
 
   try {
@@ -371,7 +411,14 @@ Deno.serve(async (_req: Request) => {
     console.error('Holiday greeting handler error:', err);
   }
 
-  const total = results.post_appointment + results.rebooking_nudge + results.holiday_greeting;
+  try {
+    results.birthday_greeting = await handleBirthdayGreetings();
+    console.log(`Birthday greetings sent: ${results.birthday_greeting}`);
+  } catch (err) {
+    console.error('Birthday greeting handler error:', err);
+  }
+
+  const total = results.post_appointment + results.rebooking_nudge + results.holiday_greeting + results.birthday_greeting;
   console.log(`CRM outreach complete — ${total} messages sent.`);
 
   return new Response(JSON.stringify({ success: true, ...results }), {

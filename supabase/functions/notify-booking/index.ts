@@ -12,8 +12,14 @@
 //   BOOKING_ACTION_SECRET  — HMAC key for accept/decline token
 // ─────────────────────────────────────────────────────────────────────────
 
+import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+
 const RESEND_API_KEY = Deno.env.get('RESEND_API_KEY');
 const BOOKING_ACTION_SECRET = Deno.env.get('BOOKING_ACTION_SECRET') ?? '';
+const SUPABASE_URL = Deno.env.get('SUPABASE_URL')!;
+const SUPABASE_SERVICE_ROLE_KEY = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
+
+const sbAdmin = createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY);
 
 const GOLD = '#B8924A';
 const DARK = '#0f0f0f';
@@ -249,6 +255,18 @@ Deno.serve(async (req: Request) => {
       await sendCustomerAcknowledgement(booking);
     } catch (err) {
       console.error('Failed to send customer acknowledgement via Resend:', err);
+    }
+
+    // 3. Upsert customer record (keeps customers table in sync with bookings)
+    try {
+      const { error: custErr } = await sbAdmin.rpc('upsert_customer_on_booking', {
+        p_email: booking.customer_email,
+        p_name: booking.customer_name,
+        p_phone: booking.customer_phone,
+      });
+      if (custErr) throw custErr;
+    } catch (err) {
+      console.error('Failed to upsert customer:', err);
     }
 
     return new Response(JSON.stringify({ success: true }), {

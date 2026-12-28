@@ -1266,6 +1266,21 @@
         </div>
         <div class="form-group"><label for="email">Email</label><input type="email" id="email" name="email" placeholder="jane@example.com" required /></div>
         <div class="form-group"><label for="phone">Phone</label><input type="tel" id="phone" name="phone" placeholder="(905) 555-0100" required /></div>
+        <div class="form-group" id="birthdayGroup" style="transition: opacity .3s, max-height .3s; overflow: hidden;">
+          <label>Birthday <span style="font-size:.65rem;opacity:.6;text-transform:none;letter-spacing:0">(optional — we'd love to wish you a happy birthday!)</span></label>
+          <div class="form-row" style="margin-bottom:0;">
+            <div><select id="birthdayMonth" name="birthday_month" style="width:100%;padding:12px 14px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:6px;color:var(--light);font-size:.95rem;">
+              <option value="">Month</option>
+              <option value="1">January</option><option value="2">February</option><option value="3">March</option>
+              <option value="4">April</option><option value="5">May</option><option value="6">June</option>
+              <option value="7">July</option><option value="8">August</option><option value="9">September</option>
+              <option value="10">October</option><option value="11">November</option><option value="12">December</option>
+            </select></div>
+            <div><select id="birthdayDay" name="birthday_day" style="width:100%;padding:12px 14px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:6px;color:var(--light);font-size:.95rem;">
+              <option value="">Day</option>
+            </select></div>
+          </div>
+        </div>
         <div class="form-group" id="serviceGroup">
           <label>Services <span style="font-size:.65rem;opacity:.6;text-transform:none;letter-spacing:0">(select one or more)</span></label>
           <div class="service-select-toggle" id="serviceToggle" onclick="toggleServiceDropdown()">
@@ -1714,6 +1729,17 @@ async function handleBooking(e) {
       })
     });
 
+    // Save birthday if provided (fire-and-forget)
+    const bMonth = parseInt(document.getElementById('birthdayMonth').value, 10);
+    const bDay = parseInt(document.getElementById('birthdayDay').value, 10);
+    if (bMonth && bDay) {
+      sb.rpc('save_customer_birthday', {
+        customer_email: form.email.value,
+        b_month: bMonth,
+        b_day: bDay
+      }).then(({ error: bErr }) => { if (bErr) console.error('Birthday save error:', bErr); });
+    }
+
     // Show success
     form.style.display = 'none';
     const details = document.getElementById('bookingDetails');
@@ -1758,7 +1784,55 @@ function resetBookingForm() {
   document.getElementById('selectedServicesTags').innerHTML = '';
   document.getElementById('bookBtn').textContent = 'Book Appointment';
   document.getElementById('bookBtn').disabled = false;
+  // Reset birthday
+  document.getElementById('birthdayMonth').value = '';
+  document.getElementById('birthdayDay').value = '';
+  const bg = document.getElementById('birthdayGroup');
+  bg.style.opacity = '1'; bg.style.maxHeight = '200px'; bg.style.pointerEvents = '';
 }
+
+/* ── Birthday field logic ── */
+(function() {
+  const daySelect = document.getElementById('birthdayDay');
+  for (let i = 1; i <= 31; i++) {
+    const opt = document.createElement('option');
+    opt.value = i; opt.textContent = i;
+    daySelect.appendChild(opt);
+  }
+
+  let bdayDebounce = null;
+  const emailInput = document.getElementById('email');
+  const birthdayGroup = document.getElementById('birthdayGroup');
+
+  emailInput.addEventListener('input', function() {
+    clearTimeout(bdayDebounce);
+    const email = this.value.trim();
+    if (!email || !email.includes('@')) {
+      birthdayGroup.style.opacity = '1';
+      birthdayGroup.style.maxHeight = '200px';
+      birthdayGroup.style.pointerEvents = '';
+      return;
+    }
+    bdayDebounce = setTimeout(async () => {
+      try {
+        const { data, error } = await sb.rpc('check_birthday_exists', { customer_email: email });
+        if (!error && data === true) {
+          birthdayGroup.style.opacity = '0';
+          birthdayGroup.style.maxHeight = '0';
+          birthdayGroup.style.pointerEvents = 'none';
+        } else {
+          birthdayGroup.style.opacity = '1';
+          birthdayGroup.style.maxHeight = '200px';
+          birthdayGroup.style.pointerEvents = '';
+        }
+      } catch (_) {
+        birthdayGroup.style.opacity = '1';
+        birthdayGroup.style.maxHeight = '200px';
+        birthdayGroup.style.pointerEvents = '';
+      }
+    }, 500);
+  });
+})();
 </script>
 
 <script>
