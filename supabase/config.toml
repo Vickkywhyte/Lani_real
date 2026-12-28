@@ -6,3 +6,9 @@ project_id = "roxbhzmdawiaxixeuhob"
 # reject every real Stripe webhook with 401 before the function code runs.
 [functions.stripe-webhook]
 verify_jwt = false
+
+# Called hourly by pg_cron via pg_net — no JWT attached, so JWT
+# verification must be off. The function uses the service_role key
+# (auto-injected by Supabase) to authenticate its own DB access.
+[functions.send-reminders]
+verify_jwt = false
