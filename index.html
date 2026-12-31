@@ -510,6 +510,7 @@
     .p-price sup { font-size: .95rem; vertical-align: top; margin-top: .45rem; display: inline-block; }
     .p-price span { font-size: .82rem; color: var(--mid); font-weight: 400; }
     .p-body { padding: 1.4rem 1.875rem 1.875rem; }
+    .p-desc { font-size: .78rem; color: var(--mid); line-height: 1.55; margin-bottom: 1rem; font-style: italic; }
     .p-features { list-style: none; margin-bottom: 1.6rem; }
     .p-features li {
       padding: .55rem 0; border-bottom: 1px solid #f0f0f0;
@@ -781,15 +782,17 @@
       display: block; margin-bottom: .8rem; padding-bottom: .6rem;
       border-bottom: 2px solid var(--gold);
     }
+    .pl-item { padding: .4rem 0; border-bottom: 1px solid rgba(0,0,0,.055); }
+    .pl-item:last-of-type { border-bottom: none; }
     .pl-row {
       display: flex; justify-content: space-between; align-items: baseline;
-      padding: .33rem 0; border-bottom: 1px solid rgba(0,0,0,.055); gap: .4rem;
+      gap: .4rem;
       font-size: .83rem;
     }
-    .pl-row:last-of-type { border-bottom: none; }
     .pl-service { color: #2C2C2C; flex: 1; }
     .pl-dur { color: var(--mid); font-size: .71rem; white-space: nowrap; }
     .pl-price { color: var(--gold); font-weight: 700; white-space: nowrap; flex-shrink: 0; }
+    .pl-desc { font-size: .72rem; color: var(--mid); margin-top: .18rem; line-height: 1.5; }
     .pl-note { font-size: .73rem; color: var(--mid); margin-top: .55rem; line-height: 1.5; font-style: italic; }
     .pkg-note { text-align: center; margin-top: 1.6rem; color: var(--mid); font-size: .84rem; line-height: 1.7; }
     .pkg-note strong { color: var(--gold-d); }
@@ -959,6 +962,7 @@
         <div class="p-price"><sup>CA$</sup>550</div>
       </div>
       <div class="p-body">
+        <div class="p-desc">Includes 3 human bundles + sew-in install + styling.</div>
         <ul class="p-features">
           <li>3 human bundles (16"–18")</li>
           <li>Sew-in install &amp; styling</li>
@@ -974,6 +978,7 @@
         <div class="p-price"><sup>CA$</sup>600</div>
       </div>
       <div class="p-body">
+        <div class="p-desc">Includes 3 virgin bundles + 2×6 HD closure + install + styling.</div>
         <ul class="p-features">
           <li>3 virgin bundles (16"–18")</li>
           <li>2×6 HD closure included</li>
@@ -990,6 +995,7 @@
         <div class="p-price"><sup>CA$</sup>750</div>
       </div>
       <div class="p-body">
+        <div class="p-desc">Includes 3 virgin bundles + 5×5 HD closure + install + styling.</div>
         <ul class="p-features">
           <li>3 virgin bundles (16"–18")</li>
           <li>5×5 HD closure included</li>
@@ -1005,6 +1011,7 @@
         <div class="p-price"><sup>CA$</sup>850</div>
       </div>
       <div class="p-body">
+        <div class="p-desc">Includes 3 virgin bundles + 13×6 HD frontal + install + styling.</div>
         <ul class="p-features">
           <li>3 virgin bundles (16"–18")</li>
           <li>13×6 HD frontal included</li>
@@ -1020,6 +1027,7 @@
         <div class="p-price"><sup>CA$</sup>1,095</div>
       </div>
       <div class="p-body">
+        <div class="p-desc">Includes 3 virgin bundles + 2×6 HD closure + install + styling.</div>
         <ul class="p-features">
           <li>3 virgin bundles (22"–26")</li>
           <li>2×6 HD closure included</li>
@@ -1035,6 +1043,7 @@
         <div class="p-price"><sup>CA$</sup>1,250</div>
       </div>
       <div class="p-body">
+        <div class="p-desc">Includes 3 virgin bundles + 5×5 HD closure + install + styling.</div>
         <ul class="p-features">
           <li>3 virgin bundles (22"–26")</li>
           <li>5×5 HD closure included</li>
@@ -1050,6 +1059,7 @@
         <div class="p-price"><sup>CA$</sup>1,400</div>
       </div>
       <div class="p-body">
+        <div class="p-desc">Includes 3 virgin bundles + 13×6 HD frontal + install + styling.</div>
         <ul class="p-features">
           <li>3 virgin bundles (22"–26")</li>
           <li>13×6 HD frontal included</li>
@@ -1060,7 +1070,7 @@
       </div>
     </div>
   </div>
-  <p class="pkg-note">Bundles available in <strong>straight, bodywave, kinky straight, or waterwave</strong>. Please specify texture and length when booking.</p>
+  <p class="pkg-note">All hair provided by Lani. Bundles available in <strong>straight, bodywave, kinky straight, or waterwave</strong>. Please specify texture and length when booking. Book 1 week in advance.</p>
 
   <!-- Full Individual Price List -->
   <div class="price-list-wrap">
@@ -1070,30 +1080,85 @@
       <div class="pl-col">
         <div class="pl-cat">
           <span class="pl-cat-title">Ponytails</span>
-          <div class="pl-row"><span class="pl-service">Natural Hair Ponytail (Unrelaxed)</span><span class="pl-dur">3 hrs</span><span class="pl-price">$170</span></div>
-          <div class="pl-row"><span class="pl-service">Relaxed Hair Ponytail</span><span class="pl-dur"></span><span class="pl-price">$150</span></div>
-          <div class="pl-row"><span class="pl-service">Frontal Ponytail</span><span class="pl-dur">3 hrs</span><span class="pl-price">$230</span></div>
-          <div class="pl-row"><span class="pl-service">Frontal Ponytail — Updo &amp; Bangs</span><span class="pl-dur"></span><span class="pl-price">$250</span></div>
-          <div class="pl-row"><span class="pl-service">Braided Ponytail</span><span class="pl-dur">2h 30m</span><span class="pl-price">$250</span></div>
-          <div class="pl-row"><span class="pl-service">Half Up / Half Down Ponytail / Sew-In</span><span class="pl-dur">3 hrs</span><span class="pl-price">$200</span></div>
-          <p class="pl-note">Hair must be washed &amp; blown out with no oils or grease. Natural hair must reach ponytail length. Bundles &amp; frontals can be provided by us. Updo styles add $50.</p>
+          <div class="pl-item">
+            <div class="pl-row"><span class="pl-service">Natural Hair Ponytail (Unrelaxed)</span><span class="pl-dur">3 hrs</span><span class="pl-price">$170</span></div>
+            <div class="pl-desc">3 hours. Hair must be washed.</div>
+          </div>
+          <div class="pl-item">
+            <div class="pl-row"><span class="pl-service">Relaxed Hair Ponytail</span><span class="pl-dur"></span><span class="pl-price">$150</span></div>
+            <div class="pl-desc">Hair must be washed. Book a wash service as add-on.</div>
+          </div>
+          <div class="pl-item">
+            <div class="pl-row"><span class="pl-service">Frontal Ponytail</span><span class="pl-dur">3 hrs</span><span class="pl-price">$230</span></div>
+            <div class="pl-desc">3 hours. Bring 2 bundles human hair &amp; HD frontal. Bundles and frontal can also be provided by us.</div>
+          </div>
+          <div class="pl-item">
+            <div class="pl-row"><span class="pl-service">Frontal Ponytail — Updo &amp; Bangs</span><span class="pl-dur"></span><span class="pl-price">$250</span></div>
+            <div class="pl-desc">Hair washed and blown out with no oils or grease. Bring 16–30″ 2 bundles human hair &amp; HD frontal. Updo styles +$50.</div>
+          </div>
+          <div class="pl-item">
+            <div class="pl-row"><span class="pl-service">Braided Ponytail</span><span class="pl-dur">2h 30m</span><span class="pl-price">$250</span></div>
+            <div class="pl-desc">2.5 hours. Hair washed and blown out. Natural hair must reach ponytail length. 2 braiding hair required.</div>
+          </div>
+          <div class="pl-item">
+            <div class="pl-row"><span class="pl-service">Half Up Half Down Ponytail/Sew-In</span><span class="pl-dur">3 hrs</span><span class="pl-price">$200</span></div>
+            <div class="pl-desc">3 hours. Hair washed and blown out. 3 bundles of hair required.</div>
+          </div>
         </div>
         <div class="pl-cat">
           <span class="pl-cat-title">Sew-Ins</span>
-          <div class="pl-row"><span class="pl-service">HD Closure Wig Install Sew-In</span><span class="pl-dur">3 hrs</span><span class="pl-price">$160</span></div>
-          <div class="pl-row"><span class="pl-service">HD Closure Sew-In (with Glue)</span><span class="pl-dur"></span><span class="pl-price">$205</span></div>
-          <div class="pl-row"><span class="pl-service">HD Closure Sew-In (without Glue)</span><span class="pl-dur"></span><span class="pl-price">$200</span></div>
-          <div class="pl-row"><span class="pl-service">Glue Sew-In Maintenance</span><span class="pl-dur"></span><span class="pl-price">$120</span></div>
-          <div class="pl-row"><span class="pl-service">Behind-Hairline Closure Sew-In</span><span class="pl-dur"></span><span class="pl-price">$200</span></div>
-          <div class="pl-row"><span class="pl-service">Traditional Leave Out Sew-In</span><span class="pl-dur"></span><span class="pl-price">$190</span></div>
-          <div class="pl-row"><span class="pl-service">2-Part Versatile Sew-In</span><span class="pl-dur"></span><span class="pl-price">$205</span></div>
-          <div class="pl-row"><span class="pl-service">Flip Over Sew-In</span><span class="pl-dur">2 hrs</span><span class="pl-price">$200</span></div>
-          <div class="pl-row"><span class="pl-service">Sew-In with Bangs</span><span class="pl-dur">3 hrs</span><span class="pl-price">$200</span></div>
-          <div class="pl-row"><span class="pl-service">Tribal Sew-In</span><span class="pl-dur">3 hrs</span><span class="pl-price">$200</span></div>
-          <div class="pl-row"><span class="pl-service">U/V-Part Bohemian Leave Out</span><span class="pl-dur"></span><span class="pl-price">$250</span></div>
-          <div class="pl-row"><span class="pl-service">Traditional Sew-In Take Down &amp; Reinstall</span><span class="pl-dur"></span><span class="pl-price">$400</span></div>
-          <div class="pl-row"><span class="pl-service">Closure Sew-In Take Down &amp; Reinstall</span><span class="pl-dur"></span><span class="pl-price">$500</span></div>
-          <p class="pl-note">Most sew-ins require 3 bundles (or 3–4 for closure/frontal). Natural hair must be washed and blown out for cornrows.</p>
+          <div class="pl-item">
+            <div class="pl-row"><span class="pl-service">HD Closure Wig Install Sew-In</span><span class="pl-dur">3 hrs</span><span class="pl-price">$160</span></div>
+            <div class="pl-desc">Includes closure customization, braid down, glue melting and styling. Natural hair washed and blow-dried for cornrows. Closure wig must be clean.</div>
+          </div>
+          <div class="pl-item">
+            <div class="pl-row"><span class="pl-service">HD Closure Sew-In (with Glue)</span><span class="pl-dur"></span><span class="pl-price">$205</span></div>
+            <div class="pl-desc">Bring 3–4 human hair bundles and your closure.</div>
+          </div>
+          <div class="pl-item">
+            <div class="pl-row"><span class="pl-service">HD Closure Sew-In (without Glue)</span><span class="pl-dur"></span><span class="pl-price">$200</span></div>
+            <div class="pl-desc">Bring 3–4 human hair bundles and your closure.</div>
+          </div>
+          <div class="pl-item">
+            <div class="pl-row"><span class="pl-service">Glue Sew-In Maintenance</span><span class="pl-dur"></span><span class="pl-price">$120</span></div>
+            <div class="pl-desc">Glue reapplication, blow drying and styling.</div>
+          </div>
+          <div class="pl-item">
+            <div class="pl-row"><span class="pl-service">Behind-Hairline Closure Sew-In</span><span class="pl-dur"></span><span class="pl-price">$200</span></div>
+            <div class="pl-desc">A refined closure sew-in with minimal leave-out at the front for a naturally blended finish. Bring 3 bundles.</div>
+          </div>
+          <div class="pl-item">
+            <div class="pl-row"><span class="pl-service">Traditional Leave Out Sew-In</span><span class="pl-dur"></span><span class="pl-price">$190</span></div>
+            <div class="pl-desc">A refined sew-in with minimal leave-out for a naturally blended finish. Bring 3 bundles.</div>
+          </div>
+          <div class="pl-item">
+            <div class="pl-row"><span class="pl-service">2-Part Versatile Sew-In</span><span class="pl-dur"></span><span class="pl-price">$205</span></div>
+            <div class="pl-desc">Can be styled as center or side part. One install, multiple looks. Bring 3 bundles.</div>
+          </div>
+          <div class="pl-item">
+            <div class="pl-row"><span class="pl-service">Flip Over Sew-In</span><span class="pl-dur">2 hrs</span><span class="pl-price">$200</span></div>
+            <div class="pl-desc">2 hours. A versatile sew-in with minimal front leave-out, designed to let you flip your hair. Bring 3 bundles. Natural hair washed and blown out.</div>
+          </div>
+          <div class="pl-item">
+            <div class="pl-row"><span class="pl-service">Sew-In with Bangs</span><span class="pl-dur">3 hrs</span><span class="pl-price">$200</span></div>
+            <div class="pl-desc">3 hours. Closure + 3 bundles.</div>
+          </div>
+          <div class="pl-item">
+            <div class="pl-row"><span class="pl-service">Tribal Sew-In</span><span class="pl-dur">3 hrs</span><span class="pl-price">$200</span></div>
+            <div class="pl-desc">3 hours. Braiding extensions + 3 bundles required. Natural hair washed and blow-dried.</div>
+          </div>
+          <div class="pl-item">
+            <div class="pl-row"><span class="pl-service">U/V-Part Bohemian Leave Out</span><span class="pl-dur"></span><span class="pl-price">$250</span></div>
+            <div class="pl-desc">3 bundles + braiding extension required.</div>
+          </div>
+          <div class="pl-item">
+            <div class="pl-row"><span class="pl-service">Traditional Sew-In Take Down &amp; Reinstall</span><span class="pl-dur"></span><span class="pl-price">$400</span></div>
+            <div class="pl-desc">Includes takedown, wash, steam, blow-dry, and fresh sew-in with leave-out.</div>
+          </div>
+          <div class="pl-item">
+            <div class="pl-row"><span class="pl-service">Closure Sew-In Take Down &amp; Reinstall</span><span class="pl-dur"></span><span class="pl-price">$500</span></div>
+            <div class="pl-desc">Includes takedown, luxury wash, steam, blow-dry, and fresh closure sew-in.</div>
+          </div>
         </div>
       </div>
 
@@ -1101,40 +1166,96 @@
       <div class="pl-col">
         <div class="pl-cat">
           <span class="pl-cat-title">Frontal Services</span>
-          <div class="pl-row"><span class="pl-service">Frontal Install Sew-In</span><span class="pl-dur">3h 30m</span><span class="pl-price">$280</span></div>
-          <div class="pl-row"><span class="pl-service">Frontal Wig Install</span><span class="pl-dur">3 hrs</span><span class="pl-price">$180</span></div>
-          <div class="pl-row"><span class="pl-service">360 Installation</span><span class="pl-dur">3 hrs</span><span class="pl-price">$250</span></div>
-          <p class="pl-note">Frontal install: HD frontal + 3–4 bundles required. Hair dropped off 3 days prior for frontal wig install.</p>
+          <div class="pl-item">
+            <div class="pl-row"><span class="pl-service">Frontal Install Sew-In</span><span class="pl-dur">3h 30m</span><span class="pl-price">$280</span></div>
+            <div class="pl-desc">3.5 hours. Includes frontal customization (plucking, tinting, styling), braid down, bald cap, glue melting and styling. HD frontal + 3–4 bundles required.</div>
+          </div>
+          <div class="pl-item">
+            <div class="pl-row"><span class="pl-service">Frontal Wig Install</span><span class="pl-dur">3 hrs</span><span class="pl-price">$180</span></div>
+            <div class="pl-desc">3 hours. Hair dropped off 3 days prior. Includes frontal customization, braid down, glue melting and styling.</div>
+          </div>
+          <div class="pl-item">
+            <div class="pl-row"><span class="pl-service">360 Installation</span><span class="pl-dur">3 hrs</span><span class="pl-price">$250</span></div>
+            <div class="pl-desc">3 hours. HD lace 360 wig. Natural hair washed and blow-dried.</div>
+          </div>
         </div>
         <div class="pl-cat">
           <span class="pl-cat-title">Wig Construction</span>
-          <div class="pl-row"><span class="pl-service">Frontal Wig Construction</span><span class="pl-dur">3–5 days</span><span class="pl-price">$200</span></div>
-          <div class="pl-row"><span class="pl-service">Closure Wig Construction</span><span class="pl-dur">3–5 days</span><span class="pl-price">$150</span></div>
-          <p class="pl-note">Frontal build: 1 frontal + 2 bundles (bobs) or 3–4 bundles (16"–40"). Closure build: 1 closure + 2 bundles (bobs), 3 (16–26") or 4 (28–40").</p>
+          <div class="pl-item">
+            <div class="pl-row"><span class="pl-service">Frontal Wig Construction</span><span class="pl-dur">3–5 days</span><span class="pl-price">$200</span></div>
+            <div class="pl-desc">3–5 days turnaround. Must bring: a frontal, 2 bundles (bobs) or 3–4 bundles (16–40″).</div>
+          </div>
+          <div class="pl-item">
+            <div class="pl-row"><span class="pl-service">Closure Wig Construction</span><span class="pl-dur">3–5 days</span><span class="pl-price">$150</span></div>
+            <div class="pl-desc">3–5 days turnaround. Must bring: a closure, 2 bundles (bobs), 3 bundles (16–26″) or 4 bundles (28–40″).</div>
+          </div>
         </div>
         <div class="pl-cat">
           <span class="pl-cat-title">Short Hair</span>
-          <div class="pl-row"><span class="pl-service">Pixie</span><span class="pl-dur"></span><span class="pl-price">$200</span></div>
-          <div class="pl-row"><span class="pl-service">Bixie</span><span class="pl-dur"></span><span class="pl-price">$200</span></div>
-          <div class="pl-row"><span class="pl-service">Bob Cut</span><span class="pl-dur"></span><span class="pl-price">$30</span></div>
+          <div class="pl-item">
+            <div class="pl-row"><span class="pl-service">Pixie</span><span class="pl-dur"></span><span class="pl-price">$200</span></div>
+          </div>
+          <div class="pl-item">
+            <div class="pl-row"><span class="pl-service">Bixie</span><span class="pl-dur"></span><span class="pl-price">$200</span></div>
+          </div>
+          <div class="pl-item">
+            <div class="pl-row"><span class="pl-service">Bob Cut</span><span class="pl-dur"></span><span class="pl-price">$30</span></div>
+          </div>
         </div>
         <div class="pl-cat">
           <span class="pl-cat-title">Natural Hair Services</span>
-          <div class="pl-row"><span class="pl-service">Cornrows</span><span class="pl-dur">1 hr</span><span class="pl-price">$50</span></div>
-          <div class="pl-row"><span class="pl-service">Retouching Service</span><span class="pl-dur"></span><span class="pl-price">$140</span></div>
-          <div class="pl-row"><span class="pl-service">Regular Silk Press</span><span class="pl-dur"></span><span class="pl-price">$150</span></div>
-          <div class="pl-row"><span class="pl-service">Pressed Luxury Silk Press</span><span class="pl-dur"></span><span class="pl-price">$230</span></div>
-          <div class="pl-row"><span class="pl-service">Scalp Treatment</span><span class="pl-dur"></span><span class="pl-price">$220</span></div>
-          <div class="pl-row"><span class="pl-service">Dandruff Treatment</span><span class="pl-dur"></span><span class="pl-price">$250</span></div>
-          <div class="pl-row"><span class="pl-service">Oil Treatment</span><span class="pl-dur"></span><span class="pl-price">$160</span></div>
-          <div class="pl-row"><span class="pl-service">Sew-In Take Down (Full Service)</span><span class="pl-dur"></span><span class="pl-price">$300</span></div>
-          <div class="pl-row"><span class="pl-service">Braids Take Down</span><span class="pl-dur"></span><span class="pl-price">$300</span></div>
-          <div class="pl-row"><span class="pl-service">Regular Sew-In Take Down</span><span class="pl-dur"></span><span class="pl-price">$110</span></div>
-          <div class="pl-row"><span class="pl-service">Wash &amp; Blow Dry</span><span class="pl-dur"></span><span class="pl-price">$80</span></div>
-          <div class="pl-row"><span class="pl-service">Wash, Blow-Dry &amp; Cornrow</span><span class="pl-dur"></span><span class="pl-price">$120</span></div>
-          <div class="pl-row"><span class="pl-service">Bundles Refresh</span><span class="pl-dur"></span><span class="pl-price">$60</span></div>
-          <div class="pl-row"><span class="pl-service">Lace Refresh &amp; Styling</span><span class="pl-dur"></span><span class="pl-price">$95</span></div>
-          <p class="pl-note">Lace refresh available 2 weeks after your sew-in — includes styling, lace cleaning and glue application.</p>
+          <div class="pl-item">
+            <div class="pl-row"><span class="pl-service">Cornrows</span><span class="pl-dur">1 hr</span><span class="pl-price">$50</span></div>
+            <div class="pl-desc">1 hour.</div>
+          </div>
+          <div class="pl-item">
+            <div class="pl-row"><span class="pl-service">Retouching Service</span><span class="pl-dur"></span><span class="pl-price">$140</span></div>
+            <div class="pl-desc">Includes clarifying wash and deep conditioning.</div>
+          </div>
+          <div class="pl-item">
+            <div class="pl-row"><span class="pl-service">Regular Silk Press</span><span class="pl-dur"></span><span class="pl-price">$150</span></div>
+          </div>
+          <div class="pl-item">
+            <div class="pl-row"><span class="pl-service">Pressed Luxury Silk Press</span><span class="pl-dur"></span><span class="pl-price">$230</span></div>
+            <div class="pl-desc">Includes wash, steam, silk press, and trim.</div>
+          </div>
+          <div class="pl-item">
+            <div class="pl-row"><span class="pl-service">Scalp Treatment</span><span class="pl-dur"></span><span class="pl-price">$220</span></div>
+            <div class="pl-desc">Includes wash, deep hydration and conditioning treatment, steam, and styling.</div>
+          </div>
+          <div class="pl-item">
+            <div class="pl-row"><span class="pl-service">Dandruff Treatment</span><span class="pl-dur"></span><span class="pl-price">$250</span></div>
+            <div class="pl-desc">Includes wash, dandruff and conditioning treatment, steam, and styling.</div>
+          </div>
+          <div class="pl-item">
+            <div class="pl-row"><span class="pl-service">Oil Treatment</span><span class="pl-dur"></span><span class="pl-price">$160</span></div>
+            <div class="pl-desc">Includes wash, oil treatment, steam, and styling (straightening).</div>
+          </div>
+          <div class="pl-item">
+            <div class="pl-row"><span class="pl-service">Sew-In Take Down (Full Service)</span><span class="pl-dur"></span><span class="pl-price">$300</span></div>
+            <div class="pl-desc">Includes takedown, clarifying wash, scalp treatment, conditioning, and cornrow.</div>
+          </div>
+          <div class="pl-item">
+            <div class="pl-row"><span class="pl-service">Braids Take Down</span><span class="pl-dur"></span><span class="pl-price">$300</span></div>
+            <div class="pl-desc">Includes takedown, clarifying wash, scalp treatment, and cornrow.</div>
+          </div>
+          <div class="pl-item">
+            <div class="pl-row"><span class="pl-service">Regular Sew-In Take Down</span><span class="pl-dur"></span><span class="pl-price">$110</span></div>
+            <div class="pl-desc">Includes takedown and wash.</div>
+          </div>
+          <div class="pl-item">
+            <div class="pl-row"><span class="pl-service">Wash &amp; Blow Dry</span><span class="pl-dur"></span><span class="pl-price">$80</span></div>
+          </div>
+          <div class="pl-item">
+            <div class="pl-row"><span class="pl-service">Wash, Blow-Dry &amp; Cornrow</span><span class="pl-dur"></span><span class="pl-price">$120</span></div>
+          </div>
+          <div class="pl-item">
+            <div class="pl-row"><span class="pl-service">Bundles Refresh</span><span class="pl-dur"></span><span class="pl-price">$60</span></div>
+          </div>
+          <div class="pl-item">
+            <div class="pl-row"><span class="pl-service">Lace Refresh &amp; Styling</span><span class="pl-dur"></span><span class="pl-price">$95</span></div>
+            <div class="pl-desc">For 2 weeks after your sew-in appointment. Includes styling, cleaning of lace, and glue application.</div>
+          </div>
         </div>
       </div>
 
@@ -1142,23 +1263,46 @@
       <div class="pl-col">
         <div class="pl-cat">
           <span class="pl-cat-title">Wig Colouring</span>
-          <div class="pl-row"><span class="pl-service">Wig Root Touch Up</span><span class="pl-dur">40 min</span><span class="pl-price">$100</span></div>
-          <div class="pl-row"><span class="pl-service">Wig Highlights</span><span class="pl-dur">40 min</span><span class="pl-price">$80</span></div>
-          <div class="pl-row"><span class="pl-service">Full Colouring</span><span class="pl-dur"></span><span class="pl-price">$200</span></div>
+          <div class="pl-item">
+            <div class="pl-row"><span class="pl-service">Wig Root Touch Up</span><span class="pl-dur">40 min</span><span class="pl-price">$100</span></div>
+            <div class="pl-desc">40 minutes.</div>
+          </div>
+          <div class="pl-item">
+            <div class="pl-row"><span class="pl-service">Wig Highlights</span><span class="pl-dur">40 min</span><span class="pl-price">$80</span></div>
+            <div class="pl-desc">40 minutes.</div>
+          </div>
+          <div class="pl-item">
+            <div class="pl-row"><span class="pl-service">Full Colouring</span><span class="pl-dur"></span><span class="pl-price">$200</span></div>
+          </div>
         </div>
         <div class="pl-cat">
           <span class="pl-cat-title">Wig Customization</span>
-          <div class="pl-row"><span class="pl-service">Plucking + Bleaching</span><span class="pl-dur"></span><span class="pl-price">$80</span></div>
-          <div class="pl-row"><span class="pl-service">Wig Revamping</span><span class="pl-dur"></span><span class="pl-price">$80</span></div>
-          <div class="pl-row"><span class="pl-service">Lace Plucking</span><span class="pl-dur"></span><span class="pl-price">$40</span></div>
-          <div class="pl-row"><span class="pl-service">Frontal Bleaching</span><span class="pl-dur"></span><span class="pl-price">$50</span></div>
-          <div class="pl-row"><span class="pl-service">Elastic Band</span><span class="pl-dur"></span><span class="pl-price">$25</span></div>
-          <p class="pl-note">Hair must be dropped off 3 days prior for plucking + bleaching. Revamping is drop-off only.</p>
+          <div class="pl-item">
+            <div class="pl-row"><span class="pl-service">Plucking + Bleaching</span><span class="pl-dur"></span><span class="pl-price">$80</span></div>
+            <div class="pl-desc">Hair dropped off 3 days prior.</div>
+          </div>
+          <div class="pl-item">
+            <div class="pl-row"><span class="pl-service">Wig Revamping</span><span class="pl-dur"></span><span class="pl-price">$80</span></div>
+            <div class="pl-desc">Includes gentle detangling, cleansing, deep conditioning, hydration, and styling. Drop-off only.</div>
+          </div>
+          <div class="pl-item">
+            <div class="pl-row"><span class="pl-service">Lace Plucking</span><span class="pl-dur"></span><span class="pl-price">$40</span></div>
+          </div>
+          <div class="pl-item">
+            <div class="pl-row"><span class="pl-service">Frontal Bleaching</span><span class="pl-dur"></span><span class="pl-price">$50</span></div>
+          </div>
+          <div class="pl-item">
+            <div class="pl-row"><span class="pl-service">Elastic Band</span><span class="pl-dur"></span><span class="pl-price">$25</span></div>
+          </div>
         </div>
         <div class="pl-cat">
           <span class="pl-cat-title">Other</span>
-          <div class="pl-row"><span class="pl-service">Consultation</span><span class="pl-dur"></span><span class="pl-price">$20</span></div>
-          <div class="pl-row"><span class="pl-service">Squeeze In</span><span class="pl-dur"></span><span class="pl-price">$30</span></div>
+          <div class="pl-item">
+            <div class="pl-row"><span class="pl-service">Consultation</span><span class="pl-dur"></span><span class="pl-price">$20</span></div>
+          </div>
+          <div class="pl-item">
+            <div class="pl-row"><span class="pl-service">Squeeze In</span><span class="pl-dur"></span><span class="pl-price">$30</span></div>
+          </div>
         </div>
       </div>
 
