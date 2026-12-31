@@ -486,7 +486,7 @@
 
     /* ── PRICING ── */
     #pricing { background: var(--white); }
-    .pricing-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.875rem; max-width: 1180px; margin: 0 auto; align-items: stretch; }
+    .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; max-width: 1180px; margin: 0 auto; align-items: stretch; }
     .pricing-grid .p-card { display: flex; flex-direction: column; height: 100%; }
     .pricing-grid .p-body { display: flex; flex-direction: column; flex: 1; }
     .pricing-grid .p-features { flex: 1; }
@@ -791,18 +791,10 @@
     .pl-dur { color: var(--mid); font-size: .71rem; white-space: nowrap; }
     .pl-price { color: var(--gold); font-weight: 700; white-space: nowrap; flex-shrink: 0; }
     .pl-note { font-size: .73rem; color: var(--mid); margin-top: .55rem; line-height: 1.5; font-style: italic; }
-    .braids-wrap { background: var(--light); border-radius: 3px; padding: 1.35rem 1.3rem; }
-    .braids-table { width: 100%; border-collapse: collapse; font-size: .82rem; margin-top: .8rem; }
-    .braids-table th { background: var(--dark); color: var(--gold); padding: .5rem .8rem; text-align: left; font-size: .68rem; letter-spacing: .12em; text-transform: uppercase; font-weight: 700; }
-    .braids-table td { padding: .4rem .8rem; border-bottom: 1px solid rgba(0,0,0,.055); color: #2C2C2C; }
-    .braids-table tr:last-child td { border-bottom: none; }
-    .braids-table td:first-child { font-weight: 600; }
-    .braids-table td:not(:first-child) { color: var(--gold); font-weight: 700; text-align: center; }
-    .braids-table th:not(:first-child) { text-align: center; }
     .pkg-note { text-align: center; margin-top: 1.6rem; color: var(--mid); font-size: .84rem; line-height: 1.7; }
     .pkg-note strong { color: var(--gold-d); }
     @media (max-width: 900px) { .price-list-grid { grid-template-columns: 1fr 1fr; } }
-    @media (max-width: 560px) { .price-list-grid { grid-template-columns: 1fr; } .braids-table { font-size: .75rem; } .braids-table td, .braids-table th { padding: .38rem .5rem; } }
+    @media (max-width: 560px) { .price-list-grid { grid-template-columns: 1fr; } }
 
     /* ── SCROLL FADE / REVEAL SYSTEM ── */
     .fade {
@@ -933,15 +925,17 @@
     <span class="section-tag">What We Offer</span>
     <h2 class="section-title">Our Services</h2>
     <div class="section-divider"></div>
-    <p class="section-desc">Specialised hair services in Hamilton — from sleek ponytails and sew-ins to custom wig builds and protective braids.</p>
+    <p class="section-desc">Specialised hair services in Hamilton — from ponytails and sew-ins to custom wig builds, natural hair treatments, and complete package deals with premium bundles included.</p>
   </div>
   <div class="services-grid">
-    <div class="service-card fade" data-service="Ponytails" tabindex="0"><span class="service-icon">🎀</span><h3>Ponytails</h3><p>Natural, frontal, braided and half-up/half-down ponytail styles. Hair must be washed and blown out with no oils or grease.</p><span class="service-price">Starting at $130</span><span class="service-book-link">Book this →</span></div>
-    <div class="service-card fade" data-service="Sew-In Services" tabindex="0"><span class="service-icon">💇</span><h3>Sew-In Services</h3><p>Closure, frontal, tribal, flip-over and leave-out sew-ins. Full customization included — braid down, glue melt, and styling.</p><span class="service-price">Starting at $150</span><span class="service-book-link">Book this →</span></div>
-    <div class="service-card fade" data-service="Wig Installs" tabindex="0"><span class="service-icon">✨</span><h3>Wig Installs</h3><p>Closure, frontal and 360 installs with full lace customization (plucking, tinting, bald cap application) and styling.</p><span class="service-price">Starting at $150</span><span class="service-book-link">Book this →</span></div>
+    <div class="service-card fade" data-service="Ponytails" tabindex="0"><span class="service-icon">🎀</span><h3>Ponytails</h3><p>Natural, relaxed, frontal, braided and half-up/half-down ponytail styles. Updo &amp; bangs options available.</p><span class="service-price">Starting at $150</span><span class="service-book-link">Book this →</span></div>
+    <div class="service-card fade" data-service="Sew-Ins" tabindex="0"><span class="service-icon">💇</span><h3>Sew-Ins</h3><p>HD closure, leave-out, 2-part versatile, flip-over, tribal, and bohemian sew-ins. Full customization, braid down and styling.</p><span class="service-price">Starting at $120</span><span class="service-book-link">Book this →</span></div>
+    <div class="service-card fade" data-service="Frontal Services" tabindex="0"><span class="service-icon">✨</span><h3>Frontal Services</h3><p>Frontal install sew-ins, frontal wig installs and 360 lace installations. Includes full customization, bald cap and glue melt.</p><span class="service-price">Starting at $180</span><span class="service-book-link">Book this →</span></div>
     <div class="service-card fade" data-service="Wig Construction" tabindex="0"><span class="service-icon">🧵</span><h3>Wig Construction</h3><p>Custom frontal and closure wig builds, ready in 3–5 days. Bring your lace and bundles or let Lani source premium hair for you.</p><span class="service-price">Starting at $150</span><span class="service-book-link">Book this →</span></div>
-    <div class="service-card fade" data-service="Natural Hair &amp; Braids" tabindex="0"><span class="service-icon">🌿</span><h3>Natural Hair &amp; Braids</h3><p>Cornrows, wash &amp; style, retouching, and regular or knotless braids in all sizes — midback, waist and hip length.</p><span class="service-price">Starting at $50</span><span class="service-book-link">Book this →</span></div>
-    <div class="service-card fade" data-service="Colour &amp; Customization" tabindex="0"><span class="service-icon">🎨</span><h3>Colour &amp; Customization</h3><p>Lace plucking, bleaching, tinting, root touch-ups, full colouring, highlights, revamping and elastic band application.</p><span class="service-price">Starting at $5</span><span class="service-book-link">Book this →</span></div>
+    <div class="service-card fade" data-service="Short Hair" tabindex="0"><span class="service-icon">✂️</span><h3>Short Hair</h3><p>Pixie, Bixie, and classic Bob Cut — sleek, confident styling for shorter looks.</p><span class="service-price">Starting at $30</span><span class="service-book-link">Book this →</span></div>
+    <div class="service-card fade" data-service="Natural Hair Services" tabindex="0"><span class="service-icon">🌿</span><h3>Natural Hair Services</h3><p>Cornrows, silk press, scalp &amp; dandruff treatments, oil treatments, take downs, wash &amp; style, and lace refresh.</p><span class="service-price">Starting at $50</span><span class="service-book-link">Book this →</span></div>
+    <div class="service-card fade" data-service="Colour &amp; Customization" tabindex="0"><span class="service-icon">🎨</span><h3>Colour &amp; Customization</h3><p>Root touch-ups, highlights, full colouring, lace plucking, bleaching, revamping and elastic band application.</p><span class="service-price">Starting at $25</span><span class="service-book-link">Book this →</span></div>
+    <div class="service-card fade" data-service="Package Deals" tabindex="0"><span class="service-icon">💎</span><h3>Package Deals</h3><p>Complete sew-in packages with premium bundles and lace included — one price, all hair provided by Lani.</p><span class="service-price">Starting at $550</span><span class="service-book-link">Book this →</span></div>
   </div>
 </section>
 
@@ -954,168 +948,228 @@
     <p class="section-desc">Transparent pricing with no hidden fees. A $40 non-refundable deposit secures your appointment. Remaining balance is due on the day of service (+ 13% HST).</p>
   </div>
 
-  <!-- Hair-included Package Deals (16"–18" bundles) -->
+  <!-- Hair-included Package Deals -->
+  <h3 style="text-align:center;font-family:var(--serif);font-size:1.5rem;color:var(--dark);margin:0 0 .5rem;">Package Deals — All Hair Included</h3>
+  <p style="text-align:center;color:var(--mid);max-width:680px;margin:0 auto 2rem;font-size:.95rem;">Complete sew-in experiences with premium bundles provided by Lani. Specify texture (straight, bodywave, kinky straight, or waterwave) and length when booking.</p>
+
   <div class="pricing-grid">
     <div class="p-card fade">
       <div class="p-head">
-        <div class="p-name">Traditional Package</div>
-        <div class="p-price"><sup>CA$</sup>470</div>
-      </div>
-      <div class="p-body">
-        <ul class="p-features">
-          <li>3 human bundles (16"–18") by Lani</li>
-          <li>Sew-in install &amp; styling</li>
-          <li>Straight, bodywave, kinky straight</li>
-          <li>or waterwave — your choice</li>
-          <li>Hair min. 5 inches for sew-in</li>
-        </ul>
-        <a href="#booking" class="btn btn-dark" data-package="Traditional Sew-In Package">Book Now</a>
-      </div>
-    </div>
-    <div class="p-card fade">
-      <div class="p-head">
-        <div class="p-name">2×6 Closure Package</div>
+        <div class="p-name">Traditional Leave Out</div>
         <div class="p-price"><sup>CA$</sup>550</div>
       </div>
       <div class="p-body">
         <ul class="p-features">
-          <li>3 virgin bundles (16"–18") by Lani</li>
+          <li>3 human bundles (16"–18")</li>
+          <li>Sew-in install &amp; styling</li>
+          <li>Minimal leave-out for a naturally blended finish</li>
+          <li>All bundles provided by Lani</li>
+        </ul>
+        <a href="#booking" class="btn btn-dark" data-package="Traditional Leave Out Package (16-18&quot;)">Book Now</a>
+      </div>
+    </div>
+    <div class="p-card fade">
+      <div class="p-head">
+        <div class="p-name">2×6 Closure (16–18")</div>
+        <div class="p-price"><sup>CA$</sup>600</div>
+      </div>
+      <div class="p-body">
+        <ul class="p-features">
+          <li>3 virgin bundles (16"–18")</li>
           <li>2×6 HD closure included</li>
           <li>Full sew-in install &amp; styling</li>
-          <li>Straight, bodywave, kinky straight</li>
-          <li>or waterwave — specify texture</li>
           <li>Book 1 week in advance</li>
         </ul>
-        <a href="#booking" class="btn btn-dark" data-package="2×6 Closure Package">Book Now</a>
+        <a href="#booking" class="btn btn-dark" data-package="Closure Package 2x6 (16-18&quot;)">Book Now</a>
       </div>
     </div>
     <div class="p-card featured fade">
       <div class="p-badge">Most Popular</div>
       <div class="p-head">
-        <div class="p-name">5×5 Closure Package</div>
-        <div class="p-price"><sup>CA$</sup>650</div>
+        <div class="p-name">5×5 Closure (16–18")</div>
+        <div class="p-price"><sup>CA$</sup>750</div>
       </div>
       <div class="p-body">
         <ul class="p-features">
-          <li>3 virgin bundles (16"–18") by Lani</li>
+          <li>3 virgin bundles (16"–18")</li>
           <li>5×5 HD closure included</li>
           <li>Full sew-in install &amp; styling</li>
-          <li>Straight, bodywave, kinky straight</li>
-          <li>or waterwave — specify texture</li>
           <li>Book 1 week in advance</li>
         </ul>
-        <a href="#booking" class="btn btn-gold" style="display:block;text-align:center" data-package="5×5 Closure Package">Book Now</a>
+        <a href="#booking" class="btn btn-gold" style="display:block;text-align:center" data-package="Closure Package 5x5 (16-18&quot;)">Book Now</a>
       </div>
     </div>
     <div class="p-card fade">
       <div class="p-head">
-        <div class="p-name">13×6 Closure Package</div>
+        <div class="p-name">13×6 Frontal (16–18")</div>
         <div class="p-price"><sup>CA$</sup>850</div>
       </div>
       <div class="p-body">
         <ul class="p-features">
-          <li>3 virgin bundles (16"–18") by Lani</li>
-          <li>13×6 HD closure included</li>
+          <li>3 virgin bundles (16"–18")</li>
+          <li>13×6 HD frontal included</li>
           <li>Full sew-in install &amp; styling</li>
-          <li>Straight, bodywave, kinky straight</li>
-          <li>or waterwave — specify texture</li>
           <li>Book 1 week in advance</li>
         </ul>
-        <a href="#booking" class="btn btn-dark" data-package="13×6 Closure Package">Book Now</a>
+        <a href="#booking" class="btn btn-dark" data-package="Frontal Package 13x6 (16-18&quot;)">Book Now</a>
+      </div>
+    </div>
+    <div class="p-card fade">
+      <div class="p-head">
+        <div class="p-name">2×6 Closure (22–26")</div>
+        <div class="p-price"><sup>CA$</sup>1,095</div>
+      </div>
+      <div class="p-body">
+        <ul class="p-features">
+          <li>3 virgin bundles (22"–26")</li>
+          <li>2×6 HD closure included</li>
+          <li>Full sew-in install &amp; styling</li>
+          <li>Book 1 week in advance</li>
+        </ul>
+        <a href="#booking" class="btn btn-dark" data-package="Closure Package 2x6 (22-26&quot;)">Book Now</a>
+      </div>
+    </div>
+    <div class="p-card fade">
+      <div class="p-head">
+        <div class="p-name">5×5 Closure (22–26")</div>
+        <div class="p-price"><sup>CA$</sup>1,250</div>
+      </div>
+      <div class="p-body">
+        <ul class="p-features">
+          <li>3 virgin bundles (22"–26")</li>
+          <li>5×5 HD closure included</li>
+          <li>Full sew-in install &amp; styling</li>
+          <li>Book 1 week in advance</li>
+        </ul>
+        <a href="#booking" class="btn btn-dark" data-package="Closure Package 5x5 (22-26&quot;)">Book Now</a>
+      </div>
+    </div>
+    <div class="p-card fade">
+      <div class="p-head">
+        <div class="p-name">13×6 Frontal (22–26")</div>
+        <div class="p-price"><sup>CA$</sup>1,400</div>
+      </div>
+      <div class="p-body">
+        <ul class="p-features">
+          <li>3 virgin bundles (22"–26")</li>
+          <li>13×6 HD frontal included</li>
+          <li>Full sew-in install &amp; styling</li>
+          <li>Book 1 week in advance</li>
+        </ul>
+        <a href="#booking" class="btn btn-dark" data-package="Frontal Package 13x6 (22-26&quot;)">Book Now</a>
       </div>
     </div>
   </div>
-  <p class="pkg-note">Longer lengths (22"–26"): <strong>2×6 CA$1,095 &nbsp;·&nbsp; 5×5 CA$1,250 &nbsp;·&nbsp; 13×6 CA$1,400</strong><br>Contact Lani for custom length quotes.</p>
+  <p class="pkg-note">Bundles available in <strong>straight, bodywave, kinky straight, or waterwave</strong>. Please specify texture and length when booking.</p>
 
   <!-- Full Individual Price List -->
   <div class="price-list-wrap">
     <div class="price-list-grid">
 
-      <!-- Column 1: Ponytails + Sew-In -->
+      <!-- Column 1: Ponytails + Sew-Ins -->
       <div class="pl-col">
         <div class="pl-cat">
           <span class="pl-cat-title">Ponytails</span>
-          <div class="pl-row"><span class="pl-service">Ponytail</span><span class="pl-dur">1h 30m</span><span class="pl-price">$130</span></div>
-          <div class="pl-row"><span class="pl-service">Natural Hair Ponytail</span><span class="pl-dur">2 hrs</span><span class="pl-price">$140</span></div>
-          <div class="pl-row"><span class="pl-service">Braided Ponytail</span><span class="pl-dur">2h 30m</span><span class="pl-price">$140</span></div>
-          <div class="pl-row"><span class="pl-service">Half Up / Half Down</span><span class="pl-dur">3 hrs</span><span class="pl-price">$150</span></div>
-          <div class="pl-row"><span class="pl-service">Frontal Ponytail</span><span class="pl-dur">3 hrs</span><span class="pl-price">$160</span></div>
-          <p class="pl-note">+ $20 for any updo styles with curls. Hair must be washed &amp; blown out — no oils or grease.</p>
+          <div class="pl-row"><span class="pl-service">Natural Hair Ponytail (Unrelaxed)</span><span class="pl-dur">3 hrs</span><span class="pl-price">$170</span></div>
+          <div class="pl-row"><span class="pl-service">Relaxed Hair Ponytail</span><span class="pl-dur"></span><span class="pl-price">$150</span></div>
+          <div class="pl-row"><span class="pl-service">Frontal Ponytail</span><span class="pl-dur">3 hrs</span><span class="pl-price">$230</span></div>
+          <div class="pl-row"><span class="pl-service">Frontal Ponytail — Updo &amp; Bangs</span><span class="pl-dur"></span><span class="pl-price">$250</span></div>
+          <div class="pl-row"><span class="pl-service">Braided Ponytail</span><span class="pl-dur">2h 30m</span><span class="pl-price">$250</span></div>
+          <div class="pl-row"><span class="pl-service">Half Up / Half Down Ponytail / Sew-In</span><span class="pl-dur">3 hrs</span><span class="pl-price">$200</span></div>
+          <p class="pl-note">Hair must be washed &amp; blown out with no oils or grease. Natural hair must reach ponytail length. Bundles &amp; frontals can be provided by us. Updo styles add $50.</p>
         </div>
         <div class="pl-cat">
-          <span class="pl-cat-title">Sew-In Services</span>
-          <div class="pl-row"><span class="pl-service">Sew-In with Bangs</span><span class="pl-dur">3 hrs</span><span class="pl-price">$150</span></div>
-          <div class="pl-row"><span class="pl-service">Leave Out Sew-In</span><span class="pl-dur">3 hrs</span><span class="pl-price">$150</span></div>
-          <div class="pl-row"><span class="pl-service">Closure Install Sew-In</span><span class="pl-dur">3 hrs</span><span class="pl-price">$160</span></div>
-          <div class="pl-row"><span class="pl-service">Flip Over Sew-In</span><span class="pl-dur">2 hrs</span><span class="pl-price">$160</span></div>
-          <div class="pl-row"><span class="pl-service">Tribal Sew-In</span><span class="pl-dur">3 hrs</span><span class="pl-price">$160</span></div>
-          <div class="pl-row"><span class="pl-service">Frontal Install Sew-In</span><span class="pl-dur">3h 30m</span><span class="pl-price">$200</span></div>
+          <span class="pl-cat-title">Sew-Ins</span>
+          <div class="pl-row"><span class="pl-service">HD Closure Wig Install Sew-In</span><span class="pl-dur">3 hrs</span><span class="pl-price">$160</span></div>
+          <div class="pl-row"><span class="pl-service">HD Closure Sew-In (with Glue)</span><span class="pl-dur"></span><span class="pl-price">$205</span></div>
+          <div class="pl-row"><span class="pl-service">HD Closure Sew-In (without Glue)</span><span class="pl-dur"></span><span class="pl-price">$200</span></div>
+          <div class="pl-row"><span class="pl-service">Glue Sew-In Maintenance</span><span class="pl-dur"></span><span class="pl-price">$120</span></div>
+          <div class="pl-row"><span class="pl-service">Behind-Hairline Closure Sew-In</span><span class="pl-dur"></span><span class="pl-price">$200</span></div>
+          <div class="pl-row"><span class="pl-service">Traditional Leave Out Sew-In</span><span class="pl-dur"></span><span class="pl-price">$190</span></div>
+          <div class="pl-row"><span class="pl-service">2-Part Versatile Sew-In</span><span class="pl-dur"></span><span class="pl-price">$205</span></div>
+          <div class="pl-row"><span class="pl-service">Flip Over Sew-In</span><span class="pl-dur">2 hrs</span><span class="pl-price">$200</span></div>
+          <div class="pl-row"><span class="pl-service">Sew-In with Bangs</span><span class="pl-dur">3 hrs</span><span class="pl-price">$200</span></div>
+          <div class="pl-row"><span class="pl-service">Tribal Sew-In</span><span class="pl-dur">3 hrs</span><span class="pl-price">$200</span></div>
+          <div class="pl-row"><span class="pl-service">U/V-Part Bohemian Leave Out</span><span class="pl-dur"></span><span class="pl-price">$250</span></div>
+          <div class="pl-row"><span class="pl-service">Traditional Sew-In Take Down &amp; Reinstall</span><span class="pl-dur"></span><span class="pl-price">$400</span></div>
+          <div class="pl-row"><span class="pl-service">Closure Sew-In Take Down &amp; Reinstall</span><span class="pl-dur"></span><span class="pl-price">$500</span></div>
+          <p class="pl-note">Most sew-ins require 3 bundles (or 3–4 for closure/frontal). Natural hair must be washed and blown out for cornrows.</p>
         </div>
       </div>
 
-      <!-- Column 2: Wig Installs + Construction -->
+      <!-- Column 2: Frontal + Wig Construction + Short + Natural -->
       <div class="pl-col">
         <div class="pl-cat">
-          <span class="pl-cat-title">Wig Installs</span>
-          <div class="pl-row"><span class="pl-service">Wig Customization</span><span class="pl-dur"></span><span class="pl-price">$30</span></div>
-          <div class="pl-row"><span class="pl-service">Closure Wig Install</span><span class="pl-dur">2h 30m</span><span class="pl-price">$150</span></div>
-          <div class="pl-row"><span class="pl-service">Frontal Wig Install</span><span class="pl-dur">3 hrs</span><span class="pl-price">$170</span></div>
-          <div class="pl-row"><span class="pl-service">360 Installation</span><span class="pl-dur">3 hrs</span><span class="pl-price">$220</span></div>
-          <p class="pl-note">Weave units must be clean. Frontal install: hair dropped off 3 days prior.</p>
+          <span class="pl-cat-title">Frontal Services</span>
+          <div class="pl-row"><span class="pl-service">Frontal Install Sew-In</span><span class="pl-dur">3h 30m</span><span class="pl-price">$280</span></div>
+          <div class="pl-row"><span class="pl-service">Frontal Wig Install</span><span class="pl-dur">3 hrs</span><span class="pl-price">$180</span></div>
+          <div class="pl-row"><span class="pl-service">360 Installation</span><span class="pl-dur">3 hrs</span><span class="pl-price">$250</span></div>
+          <p class="pl-note">Frontal install: HD frontal + 3–4 bundles required. Hair dropped off 3 days prior for frontal wig install.</p>
         </div>
         <div class="pl-cat">
           <span class="pl-cat-title">Wig Construction</span>
-          <div class="pl-row"><span class="pl-service">Closure Wig Build</span><span class="pl-dur">3–5 days</span><span class="pl-price">$150</span></div>
-          <div class="pl-row"><span class="pl-service">Frontal Wig Build</span><span class="pl-dur">3–5 days</span><span class="pl-price">$200</span></div>
-          <p class="pl-note">Closure build: bring 1 closure + 2 bundles (bobs), 3 bundles (16–26"), or 4 bundles (28–40"). Frontal build: bring 1 frontal + 3–4 bundles.</p>
+          <div class="pl-row"><span class="pl-service">Frontal Wig Construction</span><span class="pl-dur">3–5 days</span><span class="pl-price">$200</span></div>
+          <div class="pl-row"><span class="pl-service">Closure Wig Construction</span><span class="pl-dur">3–5 days</span><span class="pl-price">$150</span></div>
+          <p class="pl-note">Frontal build: 1 frontal + 2 bundles (bobs) or 3–4 bundles (16"–40"). Closure build: 1 closure + 2 bundles (bobs), 3 (16–26") or 4 (28–40").</p>
         </div>
         <div class="pl-cat">
-          <span class="pl-cat-title">Natural Hair</span>
+          <span class="pl-cat-title">Short Hair</span>
+          <div class="pl-row"><span class="pl-service">Pixie</span><span class="pl-dur"></span><span class="pl-price">$200</span></div>
+          <div class="pl-row"><span class="pl-service">Bixie</span><span class="pl-dur"></span><span class="pl-price">$200</span></div>
+          <div class="pl-row"><span class="pl-service">Bob Cut</span><span class="pl-dur"></span><span class="pl-price">$30</span></div>
+        </div>
+        <div class="pl-cat">
+          <span class="pl-cat-title">Natural Hair Services</span>
           <div class="pl-row"><span class="pl-service">Cornrows</span><span class="pl-dur">1 hr</span><span class="pl-price">$50</span></div>
-          <div class="pl-row"><span class="pl-service">Wash &amp; Blow Dry</span><span class="pl-dur">1h 30m</span><span class="pl-price">$60</span></div>
-          <div class="pl-row"><span class="pl-service">Wash &amp; Style</span><span class="pl-dur">2h 30m</span><span class="pl-price">$70</span></div>
-          <div class="pl-row"><span class="pl-service">Lace Refresh &amp; Styling</span><span class="pl-dur"></span><span class="pl-price">$80</span></div>
           <div class="pl-row"><span class="pl-service">Retouching Service</span><span class="pl-dur"></span><span class="pl-price">$140</span></div>
-          <p class="pl-note">Lace refresh is available 2 weeks after sew-in — includes styling, lace cleaning and glue application.</p>
+          <div class="pl-row"><span class="pl-service">Regular Silk Press</span><span class="pl-dur"></span><span class="pl-price">$150</span></div>
+          <div class="pl-row"><span class="pl-service">Pressed Luxury Silk Press</span><span class="pl-dur"></span><span class="pl-price">$230</span></div>
+          <div class="pl-row"><span class="pl-service">Scalp Treatment</span><span class="pl-dur"></span><span class="pl-price">$220</span></div>
+          <div class="pl-row"><span class="pl-service">Dandruff Treatment</span><span class="pl-dur"></span><span class="pl-price">$250</span></div>
+          <div class="pl-row"><span class="pl-service">Oil Treatment</span><span class="pl-dur"></span><span class="pl-price">$160</span></div>
+          <div class="pl-row"><span class="pl-service">Sew-In Take Down (Full Service)</span><span class="pl-dur"></span><span class="pl-price">$300</span></div>
+          <div class="pl-row"><span class="pl-service">Braids Take Down</span><span class="pl-dur"></span><span class="pl-price">$300</span></div>
+          <div class="pl-row"><span class="pl-service">Regular Sew-In Take Down</span><span class="pl-dur"></span><span class="pl-price">$110</span></div>
+          <div class="pl-row"><span class="pl-service">Wash &amp; Blow Dry</span><span class="pl-dur"></span><span class="pl-price">$80</span></div>
+          <div class="pl-row"><span class="pl-service">Wash, Blow-Dry &amp; Cornrow</span><span class="pl-dur"></span><span class="pl-price">$120</span></div>
+          <div class="pl-row"><span class="pl-service">Bundles Refresh</span><span class="pl-dur"></span><span class="pl-price">$60</span></div>
+          <div class="pl-row"><span class="pl-service">Lace Refresh &amp; Styling</span><span class="pl-dur"></span><span class="pl-price">$95</span></div>
+          <p class="pl-note">Lace refresh available 2 weeks after your sew-in — includes styling, lace cleaning and glue application.</p>
         </div>
       </div>
 
-      <!-- Column 3: Colour + Customization -->
+      <!-- Column 3: Colour + Customization + Other -->
       <div class="pl-col">
         <div class="pl-cat">
-          <span class="pl-cat-title">Colour Services</span>
+          <span class="pl-cat-title">Wig Colouring</span>
           <div class="pl-row"><span class="pl-service">Wig Root Touch Up</span><span class="pl-dur">40 min</span><span class="pl-price">$100</span></div>
-          <div class="pl-row"><span class="pl-service">Wig Highlights</span><span class="pl-dur">40 min</span><span class="pl-price">$17</span></div>
+          <div class="pl-row"><span class="pl-service">Wig Highlights</span><span class="pl-dur">40 min</span><span class="pl-price">$80</span></div>
           <div class="pl-row"><span class="pl-service">Full Colouring</span><span class="pl-dur"></span><span class="pl-price">$200</span></div>
         </div>
         <div class="pl-cat">
           <span class="pl-cat-title">Wig Customization</span>
-          <div class="pl-row"><span class="pl-service">Elastic Band</span><span class="pl-dur"></span><span class="pl-price">$5</span></div>
-          <div class="pl-row"><span class="pl-service">Lace Plucking</span><span class="pl-dur"></span><span class="pl-price">$20</span></div>
-          <div class="pl-row"><span class="pl-service">Bleaching</span><span class="pl-dur"></span><span class="pl-price">$30</span></div>
-          <div class="pl-row"><span class="pl-service">Revamping</span><span class="pl-dur"></span><span class="pl-price">$80</span></div>
-          <p class="pl-note">Wig customization package (plucking + bleaching) also available from $30. Hair sold separately — contact Lani for premium bundles &amp; lace.</p>
+          <div class="pl-row"><span class="pl-service">Plucking + Bleaching</span><span class="pl-dur"></span><span class="pl-price">$80</span></div>
+          <div class="pl-row"><span class="pl-service">Wig Revamping</span><span class="pl-dur"></span><span class="pl-price">$80</span></div>
+          <div class="pl-row"><span class="pl-service">Lace Plucking</span><span class="pl-dur"></span><span class="pl-price">$40</span></div>
+          <div class="pl-row"><span class="pl-service">Frontal Bleaching</span><span class="pl-dur"></span><span class="pl-price">$50</span></div>
+          <div class="pl-row"><span class="pl-service">Elastic Band</span><span class="pl-dur"></span><span class="pl-price">$25</span></div>
+          <p class="pl-note">Hair must be dropped off 3 days prior for plucking + bleaching. Revamping is drop-off only.</p>
+        </div>
+        <div class="pl-cat">
+          <span class="pl-cat-title">Other</span>
+          <div class="pl-row"><span class="pl-service">Consultation</span><span class="pl-dur"></span><span class="pl-price">$20</span></div>
+          <div class="pl-row"><span class="pl-service">Squeeze In</span><span class="pl-dur"></span><span class="pl-price">$30</span></div>
         </div>
       </div>
 
     </div>
 
-    <!-- Braids full-width table -->
-    <div class="braids-wrap">
-      <span class="pl-cat-title">Regular &amp; Knotless Braids — Price by Size &amp; Length</span>
-      <table class="braids-table">
-        <thead>
-          <tr><th>Size</th><th>Midback</th><th>Waist</th><th>Hip</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>Large</td><td>$150</td><td>$150</td><td>$170</td></tr>
-          <tr><td>Medium-Large</td><td>$150</td><td>$170</td><td>$200</td></tr>
-          <tr><td>Medium</td><td>$170</td><td>$200</td><td>$250</td></tr>
-          <tr><td>Small-Medium</td><td>$200</td><td>$250</td><td>$300</td></tr>
-          <tr><td>Small</td><td>$250</td><td>$300</td><td>$400</td></tr>
-        </tbody>
-      </table>
-      <p class="pl-note" style="margin-top:.8rem">Goddess / Bohemian braids: +$70 (medium) · +$100 (small &amp; small-medium) &nbsp;|&nbsp; Curl ends: +$20 &nbsp;|&nbsp; For other styles &amp; lengths DM on Instagram.</p>
+    <!-- Quality note -->
+    <div style="background:rgba(184,146,74,0.08);border-left:3px solid var(--gold);padding:24px 28px;border-radius:8px;margin-top:2.5rem;max-width:1180px;margin-left:auto;margin-right:auto;">
+      <h3 style="font-family:var(--serif);font-size:1.1rem;color:var(--gold);margin:0 0 .6rem;">Quality Matters</h3>
+      <p style="color:var(--mid);font-size:.95rem;line-height:1.7;margin:0 0 .8rem;">Premium hair and lace gives premium results. Investing in quality bundles ensures your style lasts and looks its best.</p>
+      <h3 style="font-family:var(--serif);font-size:1.05rem;color:var(--dark);margin:.4rem 0 .4rem;">Need Help Choosing?</h3>
+      <p style="color:var(--mid);font-size:.95rem;line-height:1.7;margin:0;">If you're unsure about textures or lengths, contact us for a consultation before booking.</p>
     </div>
   </div>
 
@@ -1289,72 +1343,82 @@
           </div>
           <div class="service-checkboxes" id="serviceCheckboxes">
             <div class="service-category-label">Ponytails</div>
-            <label><input type="checkbox" value="Ponytail" onchange="updateSelectedServices()"> Ponytail <span class="service-price-tag">$130</span></label>
-            <label><input type="checkbox" value="Natural Hair Ponytail" onchange="updateSelectedServices()"> Natural Hair Ponytail <span class="service-price-tag">$140</span></label>
-            <label><input type="checkbox" value="Braided Ponytail" onchange="updateSelectedServices()"> Braided Ponytail <span class="service-price-tag">$140</span></label>
-            <label><input type="checkbox" value="Half Up / Half Down Ponytail" onchange="updateSelectedServices()"> Half Up / Half Down Ponytail <span class="service-price-tag">$150</span></label>
-            <label><input type="checkbox" value="Frontal Ponytail" onchange="updateSelectedServices()"> Frontal Ponytail <span class="service-price-tag">$160</span></label>
+            <label><input type="checkbox" value="Natural Hair Ponytail" onchange="updateSelectedServices()"> Natural Hair Ponytail <span class="service-price-tag">$170</span></label>
+            <label><input type="checkbox" value="Relaxed Hair Ponytail" onchange="updateSelectedServices()"> Relaxed Hair Ponytail <span class="service-price-tag">$150</span></label>
+            <label><input type="checkbox" value="Frontal Ponytail" onchange="updateSelectedServices()"> Frontal Ponytail <span class="service-price-tag">$230</span></label>
+            <label><input type="checkbox" value="Frontal Ponytail with Updo &amp; Bangs" onchange="updateSelectedServices()"> Frontal Ponytail with Updo &amp; Bangs <span class="service-price-tag">$250</span></label>
+            <label><input type="checkbox" value="Braided Ponytail" onchange="updateSelectedServices()"> Braided Ponytail <span class="service-price-tag">$250</span></label>
+            <label><input type="checkbox" value="Half Up Half Down Ponytail/Sew-In" onchange="updateSelectedServices()"> Half Up Half Down Ponytail/Sew-In <span class="service-price-tag">$200</span></label>
 
-            <div class="service-category-label">Sew-In Services</div>
-            <label><input type="checkbox" value="Sew-In with Bangs" onchange="updateSelectedServices()"> Sew-In with Bangs <span class="service-price-tag">$150</span></label>
-            <label><input type="checkbox" value="Leave Out Sew-In" onchange="updateSelectedServices()"> Leave Out Sew-In <span class="service-price-tag">$150</span></label>
-            <label><input type="checkbox" value="Closure Install Sew-In" onchange="updateSelectedServices()"> Closure Install Sew-In <span class="service-price-tag">$160</span></label>
-            <label><input type="checkbox" value="Flip Over Sew-In" onchange="updateSelectedServices()"> Flip Over Sew-In <span class="service-price-tag">$160</span></label>
-            <label><input type="checkbox" value="Tribal Sew-In" onchange="updateSelectedServices()"> Tribal Sew-In <span class="service-price-tag">$160</span></label>
-            <label><input type="checkbox" value="Frontal Install Sew-In" onchange="updateSelectedServices()"> Frontal Install Sew-In <span class="service-price-tag">$200</span></label>
+            <div class="service-category-label">Sew-Ins</div>
+            <label><input type="checkbox" value="HD Closure Wig Install Sew-In" onchange="updateSelectedServices()"> HD Closure Wig Install Sew-In <span class="service-price-tag">$160</span></label>
+            <label><input type="checkbox" value="HD Closure Sew-In (with Glue)" onchange="updateSelectedServices()"> HD Closure Sew-In (with Glue) <span class="service-price-tag">$205</span></label>
+            <label><input type="checkbox" value="HD Closure Sew-In (without Glue)" onchange="updateSelectedServices()"> HD Closure Sew-In (without Glue) <span class="service-price-tag">$200</span></label>
+            <label><input type="checkbox" value="Glue Sew-In Maintenance" onchange="updateSelectedServices()"> Glue Sew-In Maintenance <span class="service-price-tag">$120</span></label>
+            <label><input type="checkbox" value="Behind-Hairline Closure Sew-In" onchange="updateSelectedServices()"> Behind-Hairline Closure Sew-In <span class="service-price-tag">$200</span></label>
+            <label><input type="checkbox" value="Traditional Leave Out Sew-In" onchange="updateSelectedServices()"> Traditional Leave Out Sew-In <span class="service-price-tag">$190</span></label>
+            <label><input type="checkbox" value="2-Part Versatile Sew-In" onchange="updateSelectedServices()"> 2-Part Versatile Sew-In <span class="service-price-tag">$205</span></label>
+            <label><input type="checkbox" value="Flip Over Sew-In" onchange="updateSelectedServices()"> Flip Over Sew-In <span class="service-price-tag">$200</span></label>
+            <label><input type="checkbox" value="Sew-In with Bangs" onchange="updateSelectedServices()"> Sew-In with Bangs <span class="service-price-tag">$200</span></label>
+            <label><input type="checkbox" value="Tribal Sew-In" onchange="updateSelectedServices()"> Tribal Sew-In <span class="service-price-tag">$200</span></label>
+            <label><input type="checkbox" value="U/V-Part Bohemian Leave Out Sew-In" onchange="updateSelectedServices()"> U/V-Part Bohemian Leave Out Sew-In <span class="service-price-tag">$250</span></label>
+            <label><input type="checkbox" value="Traditional Sew-In Take Down &amp; Reinstall" onchange="updateSelectedServices()"> Traditional Sew-In Take Down &amp; Reinstall <span class="service-price-tag">$400</span></label>
+            <label><input type="checkbox" value="Closure Sew-In Take Down &amp; Reinstall" onchange="updateSelectedServices()"> Closure Sew-In Take Down &amp; Reinstall <span class="service-price-tag">$500</span></label>
 
-            <div class="service-category-label">Wig Installs</div>
-            <label><input type="checkbox" value="Wig Customization (Plucking + Bleaching)" onchange="updateSelectedServices()"> Wig Customization (Plucking + Bleaching) <span class="service-price-tag">$30</span></label>
-            <label><input type="checkbox" value="Closure Wig Install" onchange="updateSelectedServices()"> Closure Wig Install <span class="service-price-tag">$150</span></label>
-            <label><input type="checkbox" value="Frontal Wig Install" onchange="updateSelectedServices()"> Frontal Wig Install <span class="service-price-tag">$170</span></label>
-            <label><input type="checkbox" value="360 Installation" onchange="updateSelectedServices()"> 360 Installation <span class="service-price-tag">$220</span></label>
+            <div class="service-category-label">Frontal Services</div>
+            <label><input type="checkbox" value="Frontal Install Sew-In" onchange="updateSelectedServices()"> Frontal Install Sew-In <span class="service-price-tag">$280</span></label>
+            <label><input type="checkbox" value="Frontal Wig Install" onchange="updateSelectedServices()"> Frontal Wig Install <span class="service-price-tag">$180</span></label>
+            <label><input type="checkbox" value="360 Installation" onchange="updateSelectedServices()"> 360 Installation <span class="service-price-tag">$250</span></label>
 
             <div class="service-category-label">Wig Construction</div>
-            <label><input type="checkbox" value="Closure Wig Build" onchange="updateSelectedServices()"> Closure Wig Build <span class="service-price-tag">$150</span></label>
-            <label><input type="checkbox" value="Frontal Wig Build" onchange="updateSelectedServices()"> Frontal Wig Build <span class="service-price-tag">$200</span></label>
+            <label><input type="checkbox" value="Frontal Wig Construction" onchange="updateSelectedServices()"> Frontal Wig Construction <span class="service-price-tag">$200</span></label>
+            <label><input type="checkbox" value="Closure Wig Construction" onchange="updateSelectedServices()"> Closure Wig Construction <span class="service-price-tag">$150</span></label>
 
-            <div class="service-category-label">Natural Hair</div>
+            <div class="service-category-label">Short Hair</div>
+            <label><input type="checkbox" value="Pixie" onchange="updateSelectedServices()"> Pixie <span class="service-price-tag">$200</span></label>
+            <label><input type="checkbox" value="Bixie" onchange="updateSelectedServices()"> Bixie <span class="service-price-tag">$200</span></label>
+            <label><input type="checkbox" value="Bob Cut" onchange="updateSelectedServices()"> Bob Cut <span class="service-price-tag">$30</span></label>
+
+            <div class="service-category-label">Natural Hair Services</div>
             <label><input type="checkbox" value="Cornrows" onchange="updateSelectedServices()"> Cornrows <span class="service-price-tag">$50</span></label>
-            <label><input type="checkbox" value="Wash & Blow Dry" onchange="updateSelectedServices()"> Wash &amp; Blow Dry <span class="service-price-tag">$60</span></label>
-            <label><input type="checkbox" value="Wash & Style" onchange="updateSelectedServices()"> Wash &amp; Style <span class="service-price-tag">$70</span></label>
-            <label><input type="checkbox" value="Lace Refresh & Styling" onchange="updateSelectedServices()"> Lace Refresh &amp; Styling <span class="service-price-tag">$80</span></label>
             <label><input type="checkbox" value="Retouching Service" onchange="updateSelectedServices()"> Retouching Service <span class="service-price-tag">$140</span></label>
+            <label><input type="checkbox" value="Regular Silk Press" onchange="updateSelectedServices()"> Regular Silk Press <span class="service-price-tag">$150</span></label>
+            <label><input type="checkbox" value="Pressed Luxury Silk Press" onchange="updateSelectedServices()"> Pressed Luxury Silk Press <span class="service-price-tag">$230</span></label>
+            <label><input type="checkbox" value="Scalp Treatment" onchange="updateSelectedServices()"> Scalp Treatment <span class="service-price-tag">$220</span></label>
+            <label><input type="checkbox" value="Dandruff Treatment" onchange="updateSelectedServices()"> Dandruff Treatment <span class="service-price-tag">$250</span></label>
+            <label><input type="checkbox" value="Oil Treatment" onchange="updateSelectedServices()"> Oil Treatment <span class="service-price-tag">$160</span></label>
+            <label><input type="checkbox" value="Sew-In Take Down" onchange="updateSelectedServices()"> Sew-In Take Down <span class="service-price-tag">$300</span></label>
+            <label><input type="checkbox" value="Braids Take Down" onchange="updateSelectedServices()"> Braids Take Down <span class="service-price-tag">$300</span></label>
+            <label><input type="checkbox" value="Regular Sew-In Take Down" onchange="updateSelectedServices()"> Regular Sew-In Take Down <span class="service-price-tag">$110</span></label>
+            <label><input type="checkbox" value="Wash &amp; Blow Dry" onchange="updateSelectedServices()"> Wash &amp; Blow Dry <span class="service-price-tag">$80</span></label>
+            <label><input type="checkbox" value="Wash, Blow-Dry &amp; Cornrow" onchange="updateSelectedServices()"> Wash, Blow-Dry &amp; Cornrow <span class="service-price-tag">$120</span></label>
+            <label><input type="checkbox" value="Bundles Refresh" onchange="updateSelectedServices()"> Bundles Refresh <span class="service-price-tag">$60</span></label>
+            <label><input type="checkbox" value="Lace Refresh &amp; Styling" onchange="updateSelectedServices()"> Lace Refresh &amp; Styling <span class="service-price-tag">$95</span></label>
 
-            <div class="service-category-label">Colour Services</div>
-            <label><input type="checkbox" value="Elastic Band" onchange="updateSelectedServices()"> Elastic Band <span class="service-price-tag">$5</span></label>
-            <label><input type="checkbox" value="Wig Highlights" onchange="updateSelectedServices()"> Wig Highlights <span class="service-price-tag">$17</span></label>
-            <label><input type="checkbox" value="Lace Plucking" onchange="updateSelectedServices()"> Lace Plucking <span class="service-price-tag">$20</span></label>
-            <label><input type="checkbox" value="Bleaching" onchange="updateSelectedServices()"> Bleaching <span class="service-price-tag">$30</span></label>
-            <label><input type="checkbox" value="Revamping" onchange="updateSelectedServices()"> Revamping <span class="service-price-tag">$80</span></label>
+            <div class="service-category-label">Wig Colouring</div>
             <label><input type="checkbox" value="Wig Root Touch Up" onchange="updateSelectedServices()"> Wig Root Touch Up <span class="service-price-tag">$100</span></label>
+            <label><input type="checkbox" value="Wig Highlights" onchange="updateSelectedServices()"> Wig Highlights <span class="service-price-tag">$80</span></label>
             <label><input type="checkbox" value="Full Colouring" onchange="updateSelectedServices()"> Full Colouring <span class="service-price-tag">$200</span></label>
 
-            <div class="service-category-label">Braids</div>
-            <label><input type="checkbox" value="Knotless Braids – Small, Short" onchange="updateSelectedServices()"> Knotless Braids – Small, Short <span class="service-price-tag">$150</span></label>
-            <label><input type="checkbox" value="Knotless Braids – Small, Mid-Back" onchange="updateSelectedServices()"> Knotless Braids – Small, Mid-Back <span class="service-price-tag">$170</span></label>
-            <label><input type="checkbox" value="Knotless Braids – Small, Butt Length" onchange="updateSelectedServices()"> Knotless Braids – Small, Butt Length <span class="service-price-tag">$200</span></label>
-            <label><input type="checkbox" value="Knotless Braids – Small, Ankle Length" onchange="updateSelectedServices()"> Knotless Braids – Small, Ankle Length <span class="service-price-tag">$250</span></label>
-            <label><input type="checkbox" value="Knotless Braids – Medium, Short" onchange="updateSelectedServices()"> Knotless Braids – Medium, Short <span class="service-price-tag">$120</span></label>
-            <label><input type="checkbox" value="Knotless Braids – Medium, Mid-Back" onchange="updateSelectedServices()"> Knotless Braids – Medium, Mid-Back <span class="service-price-tag">$150</span></label>
-            <label><input type="checkbox" value="Knotless Braids – Medium, Butt Length" onchange="updateSelectedServices()"> Knotless Braids – Medium, Butt Length <span class="service-price-tag">$180</span></label>
-            <label><input type="checkbox" value="Knotless Braids – Medium, Ankle Length" onchange="updateSelectedServices()"> Knotless Braids – Medium, Ankle Length <span class="service-price-tag">$200</span></label>
-            <label><input type="checkbox" value="Knotless Braids – Large, Short" onchange="updateSelectedServices()"> Knotless Braids – Large, Short <span class="service-price-tag">$100</span></label>
-            <label><input type="checkbox" value="Knotless Braids – Large, Mid-Back" onchange="updateSelectedServices()"> Knotless Braids – Large, Mid-Back <span class="service-price-tag">$120</span></label>
-            <label><input type="checkbox" value="Knotless Braids – Large, Butt Length" onchange="updateSelectedServices()"> Knotless Braids – Large, Butt Length <span class="service-price-tag">$150</span></label>
-            <label><input type="checkbox" value="Knotless Braids – Large, Ankle Length" onchange="updateSelectedServices()"> Knotless Braids – Large, Ankle Length <span class="service-price-tag">$180</span></label>
-            <label><input type="checkbox" value="Knotless Braids – Jumbo, Short" onchange="updateSelectedServices()"> Knotless Braids – Jumbo, Short <span class="service-price-tag">$100</span></label>
-            <label><input type="checkbox" value="Knotless Braids – Jumbo, Mid-Back" onchange="updateSelectedServices()"> Knotless Braids – Jumbo, Mid-Back <span class="service-price-tag">$120</span></label>
-            <label><input type="checkbox" value="Knotless Braids – Jumbo, Butt Length" onchange="updateSelectedServices()"> Knotless Braids – Jumbo, Butt Length <span class="service-price-tag">$150</span></label>
+            <div class="service-category-label">Wig Customization</div>
+            <label><input type="checkbox" value="Wig Customization (Plucking + Bleaching)" onchange="updateSelectedServices()"> Wig Customization (Plucking + Bleaching) <span class="service-price-tag">$80</span></label>
+            <label><input type="checkbox" value="Wig Revamping" onchange="updateSelectedServices()"> Wig Revamping <span class="service-price-tag">$80</span></label>
+            <label><input type="checkbox" value="Lace Plucking" onchange="updateSelectedServices()"> Lace Plucking <span class="service-price-tag">$40</span></label>
+            <label><input type="checkbox" value="Frontal Bleaching" onchange="updateSelectedServices()"> Frontal Bleaching <span class="service-price-tag">$50</span></label>
+            <label><input type="checkbox" value="Elastic Band" onchange="updateSelectedServices()"> Elastic Band <span class="service-price-tag">$25</span></label>
 
-            <div class="service-category-label">Braid Add-Ons</div>
-            <label><input type="checkbox" value="Goddess/Bohemian Style Add-on" onchange="updateSelectedServices()"> Goddess/Bohemian Style Add-on <span class="service-price-tag">+$20</span></label>
-            <label><input type="checkbox" value="Curl Ends Add-on" onchange="updateSelectedServices()"> Curl Ends Add-on <span class="service-price-tag">+$10</span></label>
+            <div class="service-category-label">Package Deals (Hairs by Lani)</div>
+            <label><input type="checkbox" value="Traditional Leave Out Package (16-18&quot;)" onchange="updateSelectedServices()"> Traditional Leave Out Package (16–18") <span class="service-price-tag">$550</span></label>
+            <label><input type="checkbox" value="Closure Package 2x6 (16-18&quot;)" onchange="updateSelectedServices()"> Closure Package 2×6 (16–18") <span class="service-price-tag">$600</span></label>
+            <label><input type="checkbox" value="Closure Package 5x5 (16-18&quot;)" onchange="updateSelectedServices()"> Closure Package 5×5 (16–18") <span class="service-price-tag">$750</span></label>
+            <label><input type="checkbox" value="Frontal Package 13x6 (16-18&quot;)" onchange="updateSelectedServices()"> Frontal Package 13×6 (16–18") <span class="service-price-tag">$850</span></label>
+            <label><input type="checkbox" value="Closure Package 2x6 (22-26&quot;)" onchange="updateSelectedServices()"> Closure Package 2×6 (22–26") <span class="service-price-tag">$1,095</span></label>
+            <label><input type="checkbox" value="Closure Package 5x5 (22-26&quot;)" onchange="updateSelectedServices()"> Closure Package 5×5 (22–26") <span class="service-price-tag">$1,250</span></label>
+            <label><input type="checkbox" value="Frontal Package 13x6 (22-26&quot;)" onchange="updateSelectedServices()"> Frontal Package 13×6 (22–26") <span class="service-price-tag">$1,400</span></label>
 
-            <div class="service-category-label">Package Deals</div>
-            <label><input type="checkbox" value="Traditional Sew-In Package" onchange="updateSelectedServices()"> Traditional Sew-In Package <span class="service-price-tag">$470</span></label>
-            <label><input type="checkbox" value="2×6 Closure Package" onchange="updateSelectedServices()"> 2×6 Closure Package <span class="service-price-tag">$550</span></label>
-            <label><input type="checkbox" value="5×5 Closure Package" onchange="updateSelectedServices()"> 5×5 Closure Package <span class="service-price-tag">$650</span></label>
-            <label><input type="checkbox" value="13×6 Closure Package" onchange="updateSelectedServices()"> 13×6 Closure Package <span class="service-price-tag">$850</span></label>
+            <div class="service-category-label">Other</div>
+            <label><input type="checkbox" value="Consultation" onchange="updateSelectedServices()"> Consultation <span class="service-price-tag">$20</span></label>
+            <label><input type="checkbox" value="Squeeze In" onchange="updateSelectedServices()"> Squeeze In <span class="service-price-tag">$30</span></label>
             <label><input type="checkbox" value="Other — I'll describe in notes" onchange="updateSelectedServices()"> Other — I'll describe in notes</label>
           </div>
           <div class="selected-services-tags" id="selectedServicesTags"></div>
