@@ -66,6 +66,99 @@ function getFirstName(name: string): string {
   return (name || '').trim().split(' ')[0] || 'there';
 }
 
+// ── Calendar (.ics) helpers ─────────────────────────────────────────────
+
+function slotToHour(slot: string): number {
+  if (slot.startsWith('9:'))  return 9;
+  if (slot.startsWith('12:')) return 12;
+  if (slot.startsWith('3:'))  return 15;
+  return 12;
+}
+
+function pad(n: number): string {
+  return n.toString().padStart(2, '0');
+}
+
+// RFC 5545 escaping: backslash, semicolon, comma, and newlines
+function icsEscape(str: string): string {
+  return str
+    .replace(/\\/g, '\\\\')
+    .replace(/;/g, '\\;')
+    .replace(/,/g, '\\,')
+    .replace(/\r/g, '')
+    .replace(/\n/g, '\\n');
+}
+
+function utf8ToBase64(str: string): string {
+  const bytes = new TextEncoder().encode(str);
+  let binary = '';
+  for (let i = 0; i < bytes.length; i++) binary += String.fromCharCode(bytes[i]);
+  return btoa(binary);
+}
+
+function buildIcs(booking: BookingRow): string {
+  const hour = slotToHour(booking.time_slot);
+  const [y, m, d] = booking.date.split('-').map(Number);
+  const startStr = `${y}${pad(m)}${pad(d)}T${pad(hour)}0000`;
+  const endStr   = `${y}${pad(m)}${pad(d)}T${pad(hour + 3)}0000`;
+
+  const now = new Date();
+  const dtstamp = `${now.getUTCFullYear()}${pad(now.getUTCMonth()+1)}${pad(now.getUTCDate())}T${pad(now.getUTCHours())}${pad(now.getUTCMinutes())}${pad(now.getUTCSeconds())}Z`;
+
+  const summary = icsEscape(`Lani Stylez - ${booking.customer_name} - ${booking.service}`);
+  const location = icsEscape('Lani Stylez — 550 Upper James Street, Hamilton, ON');
+  const description = icsEscape(
+    `Client: ${booking.customer_name}\n` +
+    `Phone: ${booking.customer_phone}\n` +
+    `Email: ${booking.customer_email}\n` +
+    `Service: ${booking.service}`
+  );
+  const uid = `${booking.id}@lanistylez.com`;
+
+  const lines = [
+    'BEGIN:VCALENDAR',
+    'VERSION:2.0',
+    'PRODID:-//Lani Stylez//Booking//EN',
+    'CALSCALE:GREGORIAN',
+    'METHOD:PUBLISH',
+    'BEGIN:VTIMEZONE',
+    'TZID:America/Toronto',
+    'BEGIN:STANDARD',
+    'DTSTART:19701101T020000',
+    'RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU',
+    'TZOFFSETFROM:-0400',
+    'TZOFFSETTO:-0500',
+    'TZNAME:EST',
+    'END:STANDARD',
+    'BEGIN:DAYLIGHT',
+    'DTSTART:19700308T020000',
+    'RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=2SU',
+    'TZOFFSETFROM:-0500',
+    'TZOFFSETTO:-0400',
+    'TZNAME:EDT',
+    'END:DAYLIGHT',
+    'END:VTIMEZONE',
+    'BEGIN:VEVENT',
+    `UID:${uid}`,
+    `DTSTAMP:${dtstamp}`,
+    `DTSTART;TZID=America/Toronto:${startStr}`,
+    `DTEND;TZID=America/Toronto:${endStr}`,
+    `SUMMARY:${summary}`,
+    `DESCRIPTION:${description}`,
+    `LOCATION:${location}`,
+    'STATUS:CONFIRMED',
+    'END:VEVENT',
+    'END:VCALENDAR',
+  ];
+
+  return lines.join('\r\n');
+}
+
+function icsFileName(booking: BookingRow): string {
+  const name = booking.customer_name.replace(/[^a-zA-Z0-9]+/g, '-').replace(/^-|-$/g, '').toLowerCase();
+  return `lanistylez-${name || 'booking'}-${booking.date}.ics`;
+}
+
 function buildStripeDepositUrl(booking: BookingRow): string {
   const params = new URLSearchParams();
   if (booking.customer_email) params.set('prefilled_email', booking.customer_email);
@@ -191,6 +284,42 @@ function buildConfirmationEmailHtml(booking: BookingRow): string {
 </table></td></tr></table></body></html>`;
 }
 
+// ── Owner acceptance confirmation email (with .ics attachment) ─────────
+
+function buildOwnerAcceptedEmailHtml(booking: BookingRow): string {
+  const name = escapeHtml(booking.customer_name);
+  const email = escapeHtml(booking.customer_email);
+  const phone = escapeHtml(booking.customer_phone);
+  const service = escapeHtml(booking.service || '');
+  const dateFormatted = formatDate(booking.date);
+  const time = escapeHtml(booking.time_slot || '');
+
+  return `<!DOCTYPE html><html><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/></head>
+<body style="margin:0;padding:0;background:${LIGHT};font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:${LIGHT};padding:32px 16px;"><tr><td align="center">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#ffffff;border-radius:8px;overflow:hidden;box-shadow:0 2px 18px rgba(0,0,0,.06);">
+<tr><td style="background:${DARK};padding:28px 32px;text-align:center;">
+  <div style="font-family:Georgia,'Times New Roman',serif;font-size:20px;letter-spacing:.08em;color:#ffffff;">Lani <span style="color:${GOLD};">Stylez</span></div>
+  <div style="color:rgba(255,255,255,.55);font-size:11px;letter-spacing:.15em;text-transform:uppercase;margin-top:4px;">Booking Accepted</div>
+</td></tr>
+<tr><td style="padding:28px 32px;">
+  <h2 style="font-family:Georgia,'Times New Roman',serif;font-size:20px;color:${DARK};margin:0 0 12px;">Appointment Confirmed ✓</h2>
+  <p style="font-size:14px;line-height:1.7;color:#555;margin:0 0 20px;">You accepted this booking. The customer has been notified and sent the deposit payment link. A calendar invite (.ics) is attached — open it to add the event to Google Calendar, Apple Calendar or Outlook.</p>
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:${LIGHT};border-radius:8px;">
+    <tr><td style="padding:12px 20px;border-bottom:1px solid rgba(0,0,0,.06);"><span style="font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#888;">Customer</span><br/><span style="font-size:15px;color:${DARK};font-weight:600;">${name}</span></td></tr>
+    <tr><td style="padding:12px 20px;border-bottom:1px solid rgba(0,0,0,.06);"><span style="font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#888;">Email</span><br/><span style="font-size:14px;color:#555;">${email}</span></td></tr>
+    <tr><td style="padding:12px 20px;border-bottom:1px solid rgba(0,0,0,.06);"><span style="font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#888;">Phone</span><br/><span style="font-size:14px;color:#555;">${phone}</span></td></tr>
+    <tr><td style="padding:12px 20px;border-bottom:1px solid rgba(0,0,0,.06);"><span style="font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#888;">Service(s)</span><br/><span style="font-size:15px;color:${DARK};font-weight:600;">${service}</span></td></tr>
+    <tr><td style="padding:12px 20px;border-bottom:1px solid rgba(0,0,0,.06);"><span style="font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#888;">Date</span><br/><span style="font-size:15px;color:${DARK};font-weight:600;">${dateFormatted}</span></td></tr>
+    <tr><td style="padding:12px 20px;"><span style="font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#888;">Time</span><br/><span style="font-size:15px;color:${DARK};font-weight:600;">${time} <span style="color:#888;font-weight:400;">(3 hr block)</span></span></td></tr>
+  </table>
+</td></tr>
+<tr><td style="background:${DARK};padding:20px 32px;text-align:center;">
+  <div style="font-size:12px;color:rgba(255,255,255,.4);">Calendar invite attached · Timezone: America/Toronto</div>
+</td></tr>
+</table></td></tr></table></body></html>`;
+}
+
 // ── Decline email ───────────────────────────────────────────────────────
 
 function buildDeclineEmailHtml(booking: BookingRow): string {
@@ -222,12 +351,25 @@ function buildDeclineEmailHtml(booking: BookingRow): string {
 
 // ── Resend helper ───────────────────────────────────────────────────────
 
-async function sendEmail(to: string, subject: string, html: string): Promise<void> {
+interface ResendAttachment { filename: string; content: string; }
+
+async function sendEmail(
+  to: string,
+  subject: string,
+  html: string,
+  attachments?: ResendAttachment[],
+): Promise<void> {
   if (!RESEND_API_KEY) throw new Error('RESEND_API_KEY not set');
+  const payload: Record<string, unknown> = {
+    from: 'Lani Stylez <bookings@lanistylez.com>',
+    to: [to], subject, html,
+  };
+  if (attachments && attachments.length > 0) payload.attachments = attachments;
+
   const res = await fetch('https://api.resend.com/emails', {
     method: 'POST',
     headers: { 'Authorization': `Bearer ${RESEND_API_KEY}`, 'Content-Type': 'application/json' },
-    body: JSON.stringify({ from: 'Lani Stylez <bookings@lanistylez.com>', to: [to], subject, html }),
+    body: JSON.stringify(payload),
   });
   if (!res.ok) {
     const body = await res.text();
@@ -307,17 +449,37 @@ Deno.serve(async (req: Request) => {
         .eq('id', bookingId);
       if (updateErr) throw updateErr;
 
-      // Send confirmation email with deposit link
+      // Build .ics calendar invite
+      const icsContent = buildIcs(b);
+      const icsBase64 = utf8ToBase64(icsContent);
+      const icsFilename = icsFileName(b);
+      const icsDataUri = `data:text/calendar;charset=utf-8;base64,${icsBase64}`;
+
+      // Send confirmation email to customer with deposit link (no .ics)
       await sendEmail(
         b.customer_email,
         'Booking Confirmed — Lani Stylez',
         buildConfirmationEmailHtml(b),
       );
 
+      // Send confirmation to Lani with the .ics attachment (fire-and-forget on failure)
+      try {
+        await sendEmail(
+          'lanistylez2@gmail.com',
+          `Booking Accepted — ${b.customer_name} — ${formatDate(b.date)}`,
+          buildOwnerAcceptedEmailHtml(b),
+          [{ filename: icsFilename, content: icsBase64 }],
+        );
+      } catch (err) {
+        console.error('Failed to send owner acceptance email:', err);
+      }
+
       return new Response(brandedPage('Booking Accepted', `
         <h1>Booking Accepted ✓</h1>
         <p>A confirmation email with the payment link has been sent to <span class="detail">${escapeHtml(b.customer_name)}</span> at <span class="detail">${escapeHtml(b.customer_email)}</span>.</p>
         <p style="margin-top:1rem;font-size:.85rem;color:rgba(255,255,255,.45);">${escapeHtml(b.service)} · ${formatDate(b.date)} · ${escapeHtml(b.time_slot)}</p>
+        <a href="${icsDataUri}" download="${icsFilename}" style="display:inline-block;background:${GOLD};color:#ffffff;text-decoration:none;padding:12px 28px;border-radius:5px;margin-top:1.75rem;font-family:Georgia,'Times New Roman',serif;font-size:.95rem;font-weight:600;letter-spacing:.02em;">📅 Add to Calendar</a>
+        <p style="margin-top:.9rem;font-size:.72rem;color:rgba(255,255,255,.35);">Works with Google Calendar, Apple Calendar &amp; Outlook. Timezone: America/Toronto.</p>
       `), { status: 200, headers: { 'Content-Type': 'text/html; charset=utf-8' } });
 
     } else {
